@@ -47,4 +47,8 @@ class BoardFactory {
     public String toString() {
         return Arrays.deepToString(cells);
     }
+
+    public boolean isSafeSeaCell(final int row, final int col) {
+        return cells[row][col] == Type.SAFE;
+    }
 }
