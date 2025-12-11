@@ -23,7 +23,10 @@ class AdjacentMinesCountBiFunctionTest {
     @Disabled
     @Test
     void apply_countOne() {
+
+        boardFactory.placeMine(new Position(0, 1));
         final var playerBoard = boardFactory.createPlayerBoard();
+
         int count = function.apply(playerBoard, POSITION_MIDDLE);
         assertThat(count).isOne();
     }
@@ -31,6 +34,10 @@ class AdjacentMinesCountBiFunctionTest {
     @Disabled
     @Test
     void apply_countThree() {
+        boardFactory.placeMine(new Position(0, 0));
+        boardFactory.placeMine(new Position(0, 1));
+        boardFactory.placeMine(new Position(0, 2));
+
         final var playerBoard = boardFactory.createPlayerBoard();
         int count = function.apply(playerBoard, POSITION_MIDDLE);
         assertThat(count).isEqualTo(3);

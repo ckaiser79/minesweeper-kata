@@ -30,4 +30,27 @@ class PlayerBoardTest {
         assertThat(cell).isInstanceOf(LandscapeCell.class);
     }
 
+    @Test
+    void isMine_true() {
+        assertThat(playerBoard.isMine(new Position(0,0))).isTrue();
+    }
+
+    @Test
+    void isMine_false() {
+        assertThat(playerBoard.isMine(new Position(0,1))).isFalse();
+        assertThat(playerBoard.isMine(new Position(0,2))).isFalse();
+
+    }
+
+    @Test
+    void isLandscape_false() {
+        assertThat(playerBoard.isLandscape(new Position(0,0))).isFalse();
+        assertThat(playerBoard.isLandscape(new Position(0,1))).isFalse();
+    }
+
+    @Test
+    void isLandscape_true() {
+        assertThat(playerBoard.isLandscape(new Position(1,1))).isTrue();
+    }
+
 }
