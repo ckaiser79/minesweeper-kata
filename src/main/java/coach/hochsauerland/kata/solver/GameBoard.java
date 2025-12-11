@@ -49,27 +49,32 @@ public class GameBoard {
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
-        sb.append("-".repeat(board.length));
+
+        sb.append("|").append("-".repeat(board.length)).append("|\n");
 
         Stream.of(board).forEach(row -> {
+            sb.append("|");
+
             Stream.of(row).forEach(col -> {
                 if (col instanceof LandscapeCell) {
                     sb.append("L");
-                }
-                if (col instanceof ClosedSeaCell) {
+                } else if (col instanceof ClosedSeaCell) {
                     sb.append(" ");
+                } else if (col instanceof MinedCell) {
+
+                } else if (col instanceof SeaCell) {
+                    sb.append(col.adjacentMines());
+                } else {
+                    sb.append("?");
                 }
-                if (col instanceof MinedCell) {
-                    sb.append("M");
-                }
-                if (col instanceof SeaCell) {
-                    col.adjacentMines();
-                }
+
             });
+            sb.append("|");
             sb.append("\n");
         });
 
-        sb.append("-".repeat(board.length));
+        sb.append("|").append("-".repeat(board.length)).append("|\n");
+
         return sb.toString();
     }
 }

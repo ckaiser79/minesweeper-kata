@@ -31,27 +31,27 @@ public class SolveConsumer implements Consumer<CellWithPosition> {
     private void doSolve(final CellWithPosition source) throws MineExplodedException {
 
         // open all neighbours
-        final Position[] positionsInRange = playerBoard.neighboursInBoardRange(source.position());
+        final Position[] adjacentToSource = playerBoard.neighboursInBoardRange(source.position());
 
         final int adjacentMines = source.cell().adjacentMines();
         logger.debug("source: {}, position: {}, adjacentMines: {}", source.cell().name(), source.position(), adjacentMines);
 
         if (adjacentMines == 0) {
 
-            final Stream<Position> positions = Stream.of(positionsInRange);
+            final Stream<Position> positions = Stream.of(adjacentToSource);
             positions
                     .filter(this::isClosedCell)
                     .forEach(this::openAndSolve);
 
         } else {
 
-            final long countClosedFields = Stream.of(positionsInRange).filter(this::isClosedCell).count();
-            final long countMinedFields = Stream.of(positionsInRange).filter(this::isMinedCell).count();
+            final long countClosedFields = Stream.of(adjacentToSource).filter(this::isClosedCell).count();
+            final long countMinedFields = Stream.of(adjacentToSource).filter(this::isMinedCell).count();
 
             logger.debug("countClosedFields: {}, countMinedFields: {}",
                     countClosedFields, countMinedFields);
 
-            Stream.of(positionsInRange).forEach(position -> {
+            Stream.of(adjacentToSource).filter(this::isClosedCell).forEach(position -> {
 
                 // all neighbours are mines
                 if (countClosedFields + countMinedFields == adjacentMines) {
