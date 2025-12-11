@@ -37,6 +37,8 @@ public class BoardSolver {
 
         SolveConsumer consumer = new SolveConsumer(playerBoard, gameBoard);
         consumer.accept(cell);
+
+        logger.info("gameBoard\n{}",gameBoard);
     }
 
     private CellWithPosition openRandomCell(final PlayerBoard playerBoard, final GameBoard gameBoard) {

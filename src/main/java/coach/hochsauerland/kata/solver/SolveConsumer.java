@@ -86,10 +86,15 @@ public class SolveConsumer implements Consumer<CellWithPosition> {
     }
 
     private void openAndSolve(Position position) {
+
         logger.debug("Opening: {} -> {}", position, gameBoard.get(position));
 
         if (isClosedCell(position)) {
+            //logger.debug("\n{}", playerBoard);
+
             final Cell openedCell = playerBoard.openCell(position);
+            gameBoard.set(position, openedCell);
+
             doSolve(new CellWithPosition(openedCell, position));
         }
     }

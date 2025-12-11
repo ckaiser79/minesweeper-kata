@@ -5,6 +5,9 @@ import coach.hochsauerland.kata.Cell;
 import coach.hochsauerland.kata.LandscapeCell;
 import coach.hochsauerland.kata.PlayerBoard;
 import coach.hochsauerland.kata.Position;
+import coach.hochsauerland.kata.SeaCell;
+
+import java.util.stream.Stream;
 
 public class GameBoard {
 
@@ -41,5 +44,32 @@ public class GameBoard {
 
     public Cell get(final Position position) {
         return board[position.row()][position.col()];
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("-".repeat(board.length));
+
+        Stream.of(board).forEach(row -> {
+            Stream.of(row).forEach(col -> {
+                if (col instanceof LandscapeCell) {
+                    sb.append("L");
+                }
+                if (col instanceof ClosedSeaCell) {
+                    sb.append(" ");
+                }
+                if (col instanceof MinedCell) {
+                    sb.append("M");
+                }
+                if (col instanceof SeaCell) {
+                    col.adjacentMines();
+                }
+            });
+            sb.append("\n");
+        });
+
+        sb.append("-".repeat(board.length));
+        return sb.toString();
     }
 }
