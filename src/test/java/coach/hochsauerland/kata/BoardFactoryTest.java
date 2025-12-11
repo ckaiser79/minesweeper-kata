@@ -10,8 +10,10 @@ class BoardFactoryTest {
 
     @Test
     void createPlayerBoard() {
+
         final var playerBoard = board.createPlayerBoard();
         board.placeMine(0,0);
+
         int adjacentMines = playerBoard.openCell(0,0);
         assertThat(adjacentMines).isEqualTo(0);
     }
