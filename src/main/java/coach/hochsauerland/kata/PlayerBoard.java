@@ -70,26 +70,6 @@ public class PlayerBoard {
         return cells[position.row()][position.col()] == Type.MINE;
     }
 
-    public void validate(final Type[][] result) {
-        boolean error = false;
-        for(int row = 0; row < cells.length; row++) {
-            for(int col = 0; col < cells[0].length; col++) {
-                if(result[row][col] == cells[row][col]) {
-                    logger.info("OK row {}, col {}", row, col);
-                }
-                if(result[row][col] != cells[row][col]) {
-                    error = true;
-                    logger.error("row {}, col {} is {} / {}", row, col, result[row][col], cells[row][col]);
-                }
-            }
-        }
-
-        if(error) {
-            throw new MineExplodedException();
-        }
-
-    }
-
     public Position[] neighboursInBoardRange(final Position position) {
         final BoardDimension boardDimension = getBoardDimension();
 

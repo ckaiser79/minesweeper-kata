@@ -28,12 +28,7 @@ public class GameBoard {
             for (int j = 0; j < boardDimension.columns(); j++) {
 
                 final var pos = new Position(i, j);
-
-                if (playerBoard.isLandscape(pos)) {
-                    board[i][j] = LandscapeCell.INSTANCE;
-                } else {
-                    board[i][j] = ClosedSeaCell.INSTANCE;
-                }
+                board[i][j] = playerBoard.isLandscape(pos) ? LandscapeCell.INSTANCE : ClosedSeaCell.INSTANCE;
 
             }
         }

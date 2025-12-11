@@ -1,6 +1,6 @@
 package coach.hochsauerland.kata;
 
-enum Type {
+public enum Type {
     MINE,
     SAFE,
     LANDSCAPE

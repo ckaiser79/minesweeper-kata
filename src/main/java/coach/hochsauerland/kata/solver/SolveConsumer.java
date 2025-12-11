@@ -30,10 +30,6 @@ public class SolveConsumer implements Consumer<CellWithPosition> {
 
     private void doSolve(final CellWithPosition source) throws MineExplodedException {
 
-        if (!(source.cell() instanceof ClosedSeaCell)) {
-            return;
-        }
-
         // open all neighbours
         final Position[] positionsInRange = playerBoard.neighboursInBoardRange(source.position());
 
@@ -90,6 +86,8 @@ public class SolveConsumer implements Consumer<CellWithPosition> {
     }
 
     private void openAndSolve(Position position) {
+        logger.debug("Opening: {} -> {}", position, gameBoard.get(position));
+
         if (isClosedCell(position)) {
             final Cell openedCell = playerBoard.openCell(position);
             doSolve(new CellWithPosition(openedCell, position));
