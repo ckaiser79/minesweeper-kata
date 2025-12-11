@@ -10,7 +10,7 @@ public class MainSwingDemo {
                 {Type.MINE, Type.SAFE, Type.LANDSCAPE, Type.SAFE, Type.SAFE}
         };
 
-        BoardCanvas.show(cells);
+        BoardCanvas.show(new PlayerBoard(cells));
     }
 }
 

@@ -28,4 +28,16 @@ public class PlayerBoard {
             throw new GameNotRunningException();
         }
     }
+
+    public int getColumns() {
+        return cells[0].length;
+    }
+
+    public int getRows() {
+        return cells.length;
+    }
+
+    public boolean isLandscape(final int row, final int col) {
+        return cells[row][col] == Type.LANDSCAPE;
+    }
 }
