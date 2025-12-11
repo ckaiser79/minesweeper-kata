@@ -22,7 +22,14 @@ class BoardCanvas extends JPanel {
             for (int j = 0; j < cells[i].length; j++) {
                 JButton btn = new JButton();
                 btn.setPreferredSize(new Dimension(50, 50));
-                btn.addActionListener(this::handleClick);
+
+                if (cells[i][j] == Type.LANDSCAPE) {
+                    btn.setText("L");
+                    btn.setEnabled(false);
+                } else {
+                    btn.addActionListener(this::handleClick);
+                }
+
                 buttons[i][j] = btn;
                 add(btn);
             }
