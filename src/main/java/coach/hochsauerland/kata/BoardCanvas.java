@@ -21,7 +21,7 @@ class BoardCanvas extends JPanel {
 
     BoardCanvas(final PlayerBoard playerBoard) {
 
-        final BoardDimension boardDimension = playerBoard.getBoardDimensions();
+        final BoardDimension boardDimension = playerBoard.getBoardDimension();
 
         this.playerBoard = playerBoard;
         this.buttons = new JButton[boardDimension.rows()][boardDimension.columns()];
@@ -41,8 +41,8 @@ class BoardCanvas extends JPanel {
     }
 
     private void initBoard() {
-        final int rows = playerBoard.getBoardDimensions().rows();
-        final int columns = playerBoard.getBoardDimensions().columns();
+        final int rows = playerBoard.getBoardDimension().rows();
+        final int columns = playerBoard.getBoardDimension().columns();
 
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < columns; j++) {
@@ -150,7 +150,7 @@ class BoardCanvas extends JPanel {
 
     private Position loadSourcePosition(final JButton source) {
 
-        final var boardDimension = playerBoard.getBoardDimensions();
+        final var boardDimension = playerBoard.getBoardDimension();
 
         for (int i = 0; i < boardDimension.rows(); i++) {
             for (int j = 0; j < boardDimension.columns(); j++) {
@@ -169,7 +169,7 @@ class BoardCanvas extends JPanel {
     }
 
     private Position[] positionsInBoardRange(final Position position) {
-        final BoardDimension boardDimension = playerBoard.getBoardDimensions();
+        final BoardDimension boardDimension = playerBoard.getBoardDimension();
 
         return Arrays.stream(position.possibleNeighbours())
                 .filter(this::isInBoardRangeMin)

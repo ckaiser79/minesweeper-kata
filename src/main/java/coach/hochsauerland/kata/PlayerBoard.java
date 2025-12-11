@@ -51,7 +51,7 @@ public class PlayerBoard {
         }
     }
 
-    public BoardDimension getBoardDimensions() {
+    public BoardDimension getBoardDimension() {
         return new BoardDimension(cells.length, cells[0].length);
     }
 

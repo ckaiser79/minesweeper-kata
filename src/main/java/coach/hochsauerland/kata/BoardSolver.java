@@ -6,7 +6,7 @@ package coach.hochsauerland.kata;
 public class BoardSolver {
 
     public Type[][] solve(final PlayerBoard playerBoard) throws MineExplodedException {
-        final BoardDimension boardDimension = playerBoard.getBoardDimensions();
+        final BoardDimension boardDimension = playerBoard.getBoardDimension();
         return null;
     }
 }

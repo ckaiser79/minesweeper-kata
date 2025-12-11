@@ -8,7 +8,7 @@ class AdjacentMinesCountBiFunction implements BiFunction<PlayerBoard, Position, 
     @Override
     public Integer apply(final PlayerBoard playerBoard, final Position position) {
 
-        final var boardDimensions = playerBoard.getBoardDimensions();
+        final var boardDimensions = playerBoard.getBoardDimension();
 
         return (int) Arrays.stream(position.possibleNeighbours())
                 .filter(this::isInBoardRangeMin)

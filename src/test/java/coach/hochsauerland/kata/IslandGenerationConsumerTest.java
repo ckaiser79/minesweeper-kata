@@ -25,7 +25,7 @@ class IslandGenerationConsumerTest {
 
         supplier.accept(boardFactory);
         final PlayerBoard playerBoard = boardFactory.createPlayerBoard();
-        final BoardDimension boardDimension = playerBoard.getBoardDimensions();
+        final BoardDimension boardDimension = playerBoard.getBoardDimension();
 
         int islandSize = 0;
         for (int x = 0; x < boardDimension.rows(); x++) {
