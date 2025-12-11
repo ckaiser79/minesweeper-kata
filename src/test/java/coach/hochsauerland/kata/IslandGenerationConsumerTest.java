@@ -10,9 +10,9 @@ import static coach.hochsauerland.kata.Type.LANDSCAPE;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.slf4j.LoggerFactory.getLogger;
 
-class IslandGenerationSupplierTest {
+class IslandGenerationConsumerTest {
 
-    private static final Logger logger = getLogger(IslandGenerationSupplierTest.class);
+    private static final Logger logger = getLogger(IslandGenerationConsumerTest.class);
 
     private Consumer<BoardFactory> supplier;
 
@@ -21,7 +21,7 @@ class IslandGenerationSupplierTest {
     void generateIsland_ManuelReview(int expectedIslandSize) {
 
         BoardFactory boardFactory = new BoardFactory(5, 5);
-        supplier = new SimpleIslandGenerationSupplier(expectedIslandSize);
+        supplier = new SimpleIslandGenerationConsumer(expectedIslandSize);
 
 
         supplier.accept(boardFactory);

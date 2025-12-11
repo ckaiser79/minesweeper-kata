@@ -106,7 +106,7 @@ class BoardCanvas extends JPanel {
 
         BoardFactory boardFactory = new BoardFactory(BOARD_SIZE, BOARD_SIZE);
 
-        new SimpleIslandGenerationSupplier(5)
+        new SimpleIslandGenerationConsumer(5)
                 .andThen(new RandomMineConsumer(10))
                 .accept(boardFactory);
 

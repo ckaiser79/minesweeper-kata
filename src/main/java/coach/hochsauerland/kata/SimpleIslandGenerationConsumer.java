@@ -5,12 +5,12 @@ import java.util.List;
 import java.util.Random;
 import java.util.function.Consumer;
 
-class SimpleIslandGenerationSupplier implements Consumer<BoardFactory> {
+class SimpleIslandGenerationConsumer implements Consumer<BoardFactory> {
 
     private final int expectedIslandSize;
     private final Random random = new Random();
 
-    SimpleIslandGenerationSupplier(int expectedIslandSize) {
+    SimpleIslandGenerationConsumer(int expectedIslandSize) {
         this.expectedIslandSize = expectedIslandSize;
     }
 
