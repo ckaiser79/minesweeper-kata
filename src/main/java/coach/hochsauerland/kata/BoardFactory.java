@@ -24,11 +24,9 @@ class BoardFactory {
         }
     }
 
-    @Deprecated
-    void placeMine(int row, int col) {
-        cells[row][col] = Type.MINE;
+    void placeMine(final Position position) {
+        cells[position.row()][position.col()] = Type.MINE;
     }
-
 
     void placeLandscape(final Position position) {
         cells[position.row()][position.col()] = Type.LANDSCAPE;

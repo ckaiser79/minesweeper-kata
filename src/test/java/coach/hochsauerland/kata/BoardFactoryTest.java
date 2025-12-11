@@ -12,7 +12,7 @@ class BoardFactoryTest {
     void createPlayerBoard() {
 
         final var playerBoard = board.createPlayerBoard();
-        board.placeMine(0,0);
+        board.placeMine(new Position(0,0));
 
         SeaCell seaCell = (SeaCell) playerBoard.openCell(0,0);
         assertThat(seaCell.adjacentMines()).isEqualTo(0);

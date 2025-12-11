@@ -5,6 +5,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -23,7 +24,7 @@ class RandomMineConsumerTest {
         consumer = new RandomMineConsumer(3);
         consumer.accept(board);
 
-        verify(board, times(3)).placeMine(anyInt(), anyInt());
+        verify(board, times(3)).placeMine(any(Position.class));
     }
 
 }

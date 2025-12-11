@@ -14,13 +14,16 @@ class RandomMineConsumer implements Consumer<BoardFactory> {
 
     @Override
     public void accept(BoardFactory board) {
+
         int placed = 0;
         while (placed < mineCount) {
             int row = random.nextInt(5);
             int col = random.nextInt(5);
 
-            if(!board.isSafeSeaCell(row,col)) {
-                board.placeMine(row, col);
+            final var position = new Position(row, col);
+
+            if(!board.isSafeSeaCell(position)) {
+                board.placeMine(position);
                 placed++;
             }
 
