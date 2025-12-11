@@ -47,9 +47,14 @@ public class BoardSolver {
         final int startColumn = random.nextInt(boardDimension.columns());
 
         final Position startPosition = new Position(startRow, startColumn);
-        final Cell openedCell = playerBoard.openCell(startPosition);
 
-        return new CellWithPosition(openedCell, startPosition);
+        if(!playerBoard.isLandscape(startPosition)) {
+            final Cell openedCell = playerBoard.openCell(startPosition);
+            return new CellWithPosition(openedCell, startPosition);
+        }
+        else {
+            return openFirstCell(playerBoard);
+        }
     }
 
 }
