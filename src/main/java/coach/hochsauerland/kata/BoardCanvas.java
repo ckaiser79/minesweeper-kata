@@ -5,6 +5,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.net.URL;
+import java.util.Arrays;
 
 import static java.util.Objects.requireNonNull;
 
@@ -12,6 +13,7 @@ class BoardCanvas extends JPanel {
 
     private static final Color LAND_BACKGROUND = new Color(0, 120, 0);
     private static final Color SEA_BACKGROUND = new Color(0,200,255);
+    private static final Color ZERO_MINES_BACKGROUND = new Color(0, 200, 10);
 
 
     private final transient PlayerBoard playerBoard;
@@ -63,6 +65,43 @@ class BoardCanvas extends JPanel {
         }
     }
 
+    void handleClick(final Position position, final Position lastPosition) {
+
+        // exit recursion
+        if (position == null)
+            return;
+
+        JButton source = buttons[position.row()][position.col()];
+        if (source.isEnabled()) {
+
+            final var cell = playerBoard.openCell(position);
+            final int adjacentMines = cell.adjacentMines();
+
+
+            if (adjacentMines > 0) {
+                revealMinesAdjacent(source, adjacentMines);
+                handleClick(lastPosition, null);
+            }
+
+            if (adjacentMines == 0) {
+
+                revealZeroMinesAdjacent(source);
+                source.setEnabled(false);
+
+                final Position[] neighbours = positionsInBoardRange(position);
+                Arrays.stream(neighbours).forEach(neighbour -> handleClick(neighbour, position));
+            }
+        }
+
+
+    }
+
+    private void revealMinesAdjacent(final JButton source, final int adjacentMines) {
+        source.setText("" + adjacentMines);
+        source.setFont(new Font("Arial", Font.BOLD, 16));
+        source.setBackground(Color.GRAY);
+    }
+
     private void handleClick(ActionEvent e) {
 
         final int rows = playerBoard.getBoardDimensions().rows();
@@ -77,8 +116,22 @@ class BoardCanvas extends JPanel {
                         final var position = new Position(i, j);
                         final var cell = playerBoard.openCell(position);
 
-                        source.setText("" + cell.adjacentMines());
-                        source.setBackground(Color.GRAY);
+                        final int adjacentMines = cell.adjacentMines();
+
+                        if (adjacentMines == 0) {
+
+                            revealZeroMinesAdjacent(source);
+
+                            final Position[] neighbours = positionsInBoardRange(position);
+
+                            for (Position neighbour : neighbours) {
+                                handleClick(neighbour, position);
+                            }
+
+                        } else {
+                            revealMinesAdjacent(source, adjacentMines);
+                        }
+
                     }
                     catch(MineExplodedException ex) {
 
@@ -103,6 +156,22 @@ class BoardCanvas extends JPanel {
         }
     }
 
+    private static void revealZeroMinesAdjacent(final JButton source) {
+        source.setText("");
+        source.setBackground(ZERO_MINES_BACKGROUND);
+    }
+
+    private Position[] positionsInBoardRange(final Position position) {
+        final BoardDimension boardDimension = playerBoard.getBoardDimensions();
+
+        return Arrays.stream(position.possibleNeighbours())
+                .filter(this::isInBoardRangeMin)
+                .filter(neighbour -> isInBoardRangeMax(neighbour, boardDimension))
+                .filter(neighbour -> !playerBoard.isLandscape(neighbour))
+                .toArray(Position[]::new);
+
+    }
+
     static void showNewGame() {
 
         final JFrame frame = new JFrame("Minesweeper");
@@ -119,5 +188,13 @@ class BoardCanvas extends JPanel {
 
     }
 
+
+    private boolean isInBoardRangeMax(final Position neighbour, final BoardDimension boardDimensions) {
+        return neighbour.row() < boardDimensions.rows() && neighbour.col() < boardDimensions.columns();
+    }
+
+    private boolean isInBoardRangeMin(final Position neighbour) {
+        return neighbour.row() >= 0 && neighbour.col() >= 0;
+    }
 }
 
