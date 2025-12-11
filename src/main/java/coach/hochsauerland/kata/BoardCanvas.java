@@ -7,6 +7,8 @@ import java.awt.event.ActionEvent;
 
 class BoardCanvas extends JPanel {
 
+    public static final Color LAND_BACKGROUND = new Color(0, 120, 0);
+    public static final Color SEA_BACKGROUND = new Color(0,200,255);
     private final Type[][] cells;
     private final JButton[][] buttons;
 
@@ -21,10 +23,11 @@ class BoardCanvas extends JPanel {
         for (int i = 0; i < cells.length; i++) {
             for (int j = 0; j < cells[i].length; j++) {
                 JButton btn = new JButton();
+                btn.setBackground(SEA_BACKGROUND);
                 btn.setPreferredSize(new Dimension(50, 50));
 
                 if (cells[i][j] == Type.LANDSCAPE) {
-                    btn.setText("L");
+                    btn.setBackground(LAND_BACKGROUND);
                     btn.setEnabled(false);
                 } else {
                     btn.addActionListener(this::handleClick);
