@@ -1,5 +1,5 @@
 package coach.hochsauerland.kata;
 
 interface Cell {
-    default int getAdjacentMines() { return -1; }
+    default int adjacentMines() { return -1; }
 }

@@ -77,7 +77,7 @@ class BoardCanvas extends JPanel {
                         final var position = new Position(i, j);
                         final var cell = playerBoard.openCell(position);
 
-                        source.setText("" + cell.getAdjacentMines());
+                        source.setText("" + cell.adjacentMines());
                         source.setBackground(Color.GRAY);
                     }
                     catch(MineExplodedException ex) {
