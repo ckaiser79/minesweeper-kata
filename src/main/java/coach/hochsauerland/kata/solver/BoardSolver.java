@@ -32,14 +32,14 @@ public class BoardSolver {
     public void solve() throws MineExplodedException {
 
         final GameBoard gameBoard = new GameBoard(playerBoard);
-        final CellWithPosition cell = openFirstCell(playerBoard);
+        final CellWithPosition cell = openRandomCell(playerBoard, gameBoard);
         gameBoard.set(cell.position(), cell.cell());
 
         SolveConsumer consumer = new SolveConsumer(playerBoard, gameBoard);
         consumer.accept(cell);
     }
 
-    private CellWithPosition openFirstCell(final PlayerBoard playerBoard) {
+    private CellWithPosition openRandomCell(final PlayerBoard playerBoard, final GameBoard gameBoard) {
 
         final BoardDimension boardDimension = playerBoard.getBoardDimension();
 
@@ -48,12 +48,17 @@ public class BoardSolver {
 
         final Position startPosition = new Position(startRow, startColumn);
 
-        if(!playerBoard.isLandscape(startPosition)) {
+        if (playerBoard.isLandscape(startPosition)) {
+            return openRandomCell(playerBoard, gameBoard);
+        } else {
             final Cell openedCell = playerBoard.openCell(startPosition);
-            return new CellWithPosition(openedCell, startPosition);
-        }
-        else {
-            return openFirstCell(playerBoard);
+            gameBoard.set(startPosition, openedCell);
+
+            if (openedCell.adjacentMines() > 0) {
+                return openRandomCell(playerBoard, gameBoard);
+            } else {
+                return new CellWithPosition(openedCell, startPosition);
+            }
         }
     }
 
