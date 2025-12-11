@@ -88,7 +88,7 @@ class BoardCanvas extends JPanel {
                 revealZeroMinesAdjacent(source);
                 source.setEnabled(false);
 
-                final Position[] neighbours = positionsInBoardRange(position);
+                final Position[] neighbours = playerBoard.neighboursInBoardRange(position);
                 Arrays.stream(neighbours).forEach(neighbour -> handleClick(neighbour, position));
             }
         }
@@ -117,7 +117,7 @@ class BoardCanvas extends JPanel {
 
                 revealZeroMinesAdjacent(source);
 
-                final Position[] neighbours = positionsInBoardRange(positionOfButton);
+                final Position[] neighbours = playerBoard.neighboursInBoardRange(positionOfButton);
 
                 for (Position neighbour : neighbours) {
                     handleClick(neighbour, positionOfButton);
@@ -168,16 +168,7 @@ class BoardCanvas extends JPanel {
         source.setBackground(ZERO_MINES_BACKGROUND);
     }
 
-    private Position[] positionsInBoardRange(final Position position) {
-        final BoardDimension boardDimension = playerBoard.getBoardDimension();
 
-        return Arrays.stream(position.possibleNeighbours())
-                .filter(this::isInBoardRangeMin)
-                .filter(neighbour -> isInBoardRangeMax(neighbour, boardDimension))
-                .filter(neighbour -> !playerBoard.isLandscape(neighbour))
-                .toArray(Position[]::new);
-
-    }
 
     static void showNewGame() {
 
@@ -193,15 +184,6 @@ class BoardCanvas extends JPanel {
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
 
-    }
-
-
-    private boolean isInBoardRangeMax(final Position neighbour, final BoardDimension boardDimensions) {
-        return neighbour.row() < boardDimensions.rows() && neighbour.col() < boardDimensions.columns();
-    }
-
-    private boolean isInBoardRangeMin(final Position neighbour) {
-        return neighbour.row() >= 0 && neighbour.col() >= 0;
     }
 }
 

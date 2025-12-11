@@ -2,6 +2,8 @@ package coach.hochsauerland.kata;
 
 import org.slf4j.Logger;
 
+import java.util.Arrays;
+
 import static org.slf4j.LoggerFactory.getLogger;
 
 /**
@@ -87,4 +89,25 @@ public class PlayerBoard {
         }
 
     }
+
+    public Position[] neighboursInBoardRange(final Position position) {
+        final BoardDimension boardDimension = getBoardDimension();
+
+        return Arrays.stream(position.possibleNeighbours())
+                .filter(this::isInBoardRangeMin)
+                .filter(neighbour -> isInBoardRangeMax(neighbour, boardDimension))
+                .filter(neighbour -> !isLandscape(neighbour))
+                .toArray(Position[]::new);
+
+    }
+
+
+    private boolean isInBoardRangeMax(final Position neighbour, final BoardDimension boardDimensions) {
+        return neighbour.row() < boardDimensions.rows() && neighbour.col() < boardDimensions.columns();
+    }
+
+    private boolean isInBoardRangeMin(final Position neighbour) {
+        return neighbour.row() >= 0 && neighbour.col() >= 0;
+    }
+
 }

@@ -1,8 +1,7 @@
 package coach.hochsauerland.kata;
 
-public class LandscapeCell implements Cell {
+public record LandscapeCell() implements Cell {
 
-    static final Cell INSTANCE = new LandscapeCell();
+    public static final LandscapeCell INSTANCE = new LandscapeCell();
 
-    private LandscapeCell() {}
 }
