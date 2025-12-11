@@ -7,7 +7,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class PlayerBoardTest {
 
-    private PlayerBoard playerBoard = new PlayerBoard(new Type[][]{
+    private final PlayerBoard playerBoard = new PlayerBoard(new Type[][]{
             new Type[]{Type.MINE, Type.SAFE, Type.SAFE},
             new Type[]{Type.MINE, Type.LANDSCAPE, Type.SAFE},
             new Type[]{Type.MINE, Type.LANDSCAPE, Type.SAFE},

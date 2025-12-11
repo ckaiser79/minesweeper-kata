@@ -1,5 +1,7 @@
 package coach.hochsauerland.kata;
 
+import java.util.Arrays;
+
 class BoardDebuggingUtils {
 
     private BoardDebuggingUtils() {
@@ -14,16 +16,16 @@ class BoardDebuggingUtils {
 
         sb.append("-".repeat(cells.length)).append('\n');
 
-        for (int i = 0; i < cells.length; i++) {
-            for (int j = 0; j < cells[i].length; j++) {
-                switch (cells[i][j]) {
+        Arrays.stream(cells).forEach(cell -> {
+            Arrays.stream(cell).forEach(cellType -> {
+                switch (cellType) {
                     case SAFE -> sb.append(' ');
                     case MINE -> sb.append('M');
                     case LANDSCAPE -> sb.append('L');
                 }
-            }
+            });
             sb.append('\n');
-        }
+        });
 
         sb.append("-".repeat(cells.length)).append('\n');
 
