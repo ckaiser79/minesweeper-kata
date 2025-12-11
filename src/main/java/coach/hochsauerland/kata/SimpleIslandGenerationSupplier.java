@@ -16,21 +16,24 @@ class SimpleIslandGenerationSupplier implements Consumer<BoardFactory> {
 
     @Override
     public void accept(final BoardFactory boardFactory) {
-        acceptTypes(boardFactory.getCells());
+        acceptTypes(boardFactory);
     }
 
-    public void acceptTypes(Type[][] types) {
-
-        int rows = types.length;
-        int cols = types[0].length;
+    public void acceptTypes(final BoardFactory boardFactory) {
 
         if (expectedIslandSize <= 0) {
             return;
         }
 
+        final var  types =  boardFactory.getCells();
+        final var boardDimension = boardFactory.getBoardDimensions();
+
         // Startpunkt für die Insel
-        int startX = random.nextInt(rows);
-        int startY = random.nextInt(cols);
+        int startX = random.nextInt(boardDimension.rows());
+        int startY = random.nextInt(boardDimension.columns());
+        final var startPosition = new Position(startX, startY);
+        boardFactory.placeLandscape(startPosition);
+
         types[startX][startY] = Type.LANDSCAPE;
 
         int placed = 1;
@@ -39,7 +42,7 @@ class SimpleIslandGenerationSupplier implements Consumer<BoardFactory> {
 
         while (placed < expectedIslandSize && !frontier.isEmpty()) {
             int[] current = frontier.remove(random.nextInt(frontier.size()));
-            List<int[]> neighbors = getSafeNeighbors(types, current[0], current[1]);
+            List<int[]> neighbors = getSafeNeighbors(boardFactory, current[0], current[1]);
 
             if (!neighbors.isEmpty()) {
                 int[] next = neighbors.get(random.nextInt(neighbors.size()));
@@ -52,19 +55,25 @@ class SimpleIslandGenerationSupplier implements Consumer<BoardFactory> {
     }
 
 
-    private List<int[]> getSafeNeighbors(Type[][] types, int x, int y) {
-        int rows = types.length;
-        int cols = types[0].length;
-        List<int[]> neighbors = new ArrayList<>();
+    private List<int[]> getSafeNeighbors(final BoardFactory boardFactory, int x, int y) {
 
-        int[][] directions = {{1,0},{-1,0},{0,1},{0,-1}};
+        final var boardDimension = boardFactory.getBoardDimensions();
+        final List<int[]> neighbors = new ArrayList<>();
+
+        final int[][] directions = {{1,0},{-1,0},{0,1},{0,-1}};
+
         for (int[] d : directions) {
+
             int nx = x + d[0];
             int ny = y + d[1];
-            if (nx >= 0 && nx < rows && ny >= 0 && ny < cols && types[nx][ny] == Type.SAFE) {
+
+            final Position pos = new Position(nx, ny);
+
+            if (nx >= 0 && nx < boardDimension.rows() && ny >= 0 && ny < boardDimension.columns() && boardFactory.isSafeSeaCell(pos)) {
                 neighbors.add(new int[]{nx, ny});
             }
         }
+
         return neighbors;
     }
 

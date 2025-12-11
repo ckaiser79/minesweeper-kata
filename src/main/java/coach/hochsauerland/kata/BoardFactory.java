@@ -6,38 +6,40 @@ import java.util.Arrays;
 class BoardFactory {
 
     private final int rows;
-    private final int cols;
+    private final int columns;
     private final Type[][] cells;
 
     BoardFactory(int rows, int cols) {
         this.rows = rows;
-        this.cols = cols;
+        this.columns = cols;
         this.cells = new Type[rows][cols];
         initBoard();
     }
 
     private void initBoard() {
         for (int r = 0; r < rows; r++) {
-            for (int c = 0; c < cols; c++) {
+            for (int c = 0; c < columns; c++) {
                 cells[r][c] = Type.SAFE;
             }
         }
     }
 
+    @Deprecated
     void placeMine(int row, int col) {
         cells[row][col] = Type.MINE;
     }
 
-    void placeLandscape(int row, int col) {
-        cells[row][col] = Type.LANDSCAPE;
+
+    void placeLandscape(final Position position) {
+        cells[position.row()][position.col()] = Type.LANDSCAPE;
     }
 
     PlayerBoard createPlayerBoard() {
 
-        final var copy = new Type[rows][cols];
+        final var copy = new Type[rows][columns];
 
         for (int r = 0; r < rows; r++) {
-            System.arraycopy(this.cells[r], 0, copy[r], 0, cols);
+            System.arraycopy(this.cells[r], 0, copy[r], 0, columns);
         }
 
         return new PlayerBoard(copy);
@@ -48,8 +50,13 @@ class BoardFactory {
         return Arrays.deepToString(cells);
     }
 
+    @Deprecated
     public boolean isSafeSeaCell(final int row, final int col) {
         return cells[row][col] == Type.SAFE;
+    }
+
+    public boolean isSafeSeaCell(final Position pos) {
+        return cells[pos.row()][pos.col()] == Type.SAFE;
     }
 
     /**
@@ -57,5 +64,9 @@ class BoardFactory {
      */
     public Type[][] getCells() {
         return cells;
+    }
+
+    public BoardDimension getBoardDimensions() {
+        return new BoardDimension(rows, columns);
     }
 }
