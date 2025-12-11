@@ -33,23 +33,8 @@ public class PlayerBoard {
         }
     }
 
-    @Deprecated(forRemoval = true)
-    public int getColumns() {
-        return cells[0].length;
-    }
-
-    @Deprecated(forRemoval = true)
-    public int getRows() {
-        return cells.length;
-    }
-
     public BoardDimension getBoardDimensions() {
         return new BoardDimension(cells.length, cells[0].length);
-    }
-
-    @Deprecated(forRemoval = true)
-    public boolean isLandscape(final int row, final int col) {
-        return cells[row][col] == Type.LANDSCAPE;
     }
 
     public boolean isLandscape(final Position position) {
