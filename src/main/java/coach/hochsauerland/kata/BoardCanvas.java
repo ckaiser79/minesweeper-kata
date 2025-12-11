@@ -104,56 +104,63 @@ class BoardCanvas extends JPanel {
 
     private void handleClick(ActionEvent e) {
 
-        final int rows = playerBoard.getBoardDimensions().rows();
-        final int columns = playerBoard.getBoardDimensions().columns();
-
         JButton source = (JButton) e.getSource();
-        for (int i = 0; i < rows; i++) {
-            for (int j = 0; j < columns; j++) {
+        final Position positionOfButton = loadSourcePosition(source);
+
+        try {
+
+            final var cell = playerBoard.openCell(positionOfButton);
+
+            final int adjacentMines = cell.adjacentMines();
+
+            if (adjacentMines == 0) {
+
+                revealZeroMinesAdjacent(source);
+
+                final Position[] neighbours = positionsInBoardRange(positionOfButton);
+
+                for (Position neighbour : neighbours) {
+                    handleClick(neighbour, positionOfButton);
+                }
+
+            } else {
+                revealMinesAdjacent(source, adjacentMines);
+            }
+
+        } catch (MineExplodedException ex) {
+
+            JOptionPane.showMessageDialog(this, ex.getMessage());
+
+            final URL resource = getClass().getResource("/images/mine.png");
+            requireNonNull(resource);
+
+            final var mineIcon = new ImageIcon(resource);
+
+            // Größe anpassen, damit Icon sichtbar ist
+            Image scaled = mineIcon.getImage().getScaledInstance(40, 40, Image.SCALE_SMOOTH);
+            source.setIcon(new ImageIcon(scaled));
+            source.setText(""); // Text entfernen
+
+            disableAllButtons();
+        }
+
+        source.setEnabled(false);
+
+    }
+
+    private Position loadSourcePosition(final JButton source) {
+
+        final var boardDimension = playerBoard.getBoardDimensions();
+
+        for (int i = 0; i < boardDimension.rows(); i++) {
+            for (int j = 0; j < boardDimension.columns(); j++) {
                 if (buttons[i][j] == source) {
-
-                    try {
-                        final var position = new Position(i, j);
-                        final var cell = playerBoard.openCell(position);
-
-                        final int adjacentMines = cell.adjacentMines();
-
-                        if (adjacentMines == 0) {
-
-                            revealZeroMinesAdjacent(source);
-
-                            final Position[] neighbours = positionsInBoardRange(position);
-
-                            for (Position neighbour : neighbours) {
-                                handleClick(neighbour, position);
-                            }
-
-                        } else {
-                            revealMinesAdjacent(source, adjacentMines);
-                        }
-
-                    }
-                    catch(MineExplodedException ex) {
-
-                        JOptionPane.showMessageDialog(this, ex.getMessage());
-
-                        final URL resource = getClass().getResource("/images/mine.png");
-                        requireNonNull(resource);
-
-                        final var mineIcon = new ImageIcon(resource);
-
-                        // Größe anpassen, damit Icon sichtbar ist
-                        Image scaled = mineIcon.getImage().getScaledInstance(40, 40, Image.SCALE_SMOOTH);
-                        source.setIcon(new ImageIcon(scaled));
-                        source.setText(""); // Text entfernen
-
-                        disableAllButtons();
-                    }
-
-                    source.setEnabled(false);
+                    return new Position(i, j);
                 }
             }
         }
+
+        throw new IllegalArgumentException("unknown position for " + source);
     }
 
     private static void revealZeroMinesAdjacent(final JButton source) {
