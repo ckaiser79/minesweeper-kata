@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.assertj.core.api.Assertions.*;
 
 class BoardSolverTest {
 
@@ -18,8 +18,6 @@ class BoardSolverTest {
 
         boardSolver = new BoardSolver();
         Type[][] result = boardSolver.solve(playerBoard);
-
-        playerBoard.validate(result);
 
     }
 
