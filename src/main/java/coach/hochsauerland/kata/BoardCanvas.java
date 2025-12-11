@@ -94,7 +94,7 @@ class BoardCanvas extends JPanel {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         frame.add(new BoardCanvas(newGame()));
-        //frame.setJMenuBar(new MinesweeperMenuBar(frame, () -> BoardCanvas.show(newGame())));
+        frame.setJMenuBar(new MinesweeperMenuBar(frame, () -> BoardCanvas.showNewGame()));
 
         frame.pack();
         frame.setLocationRelativeTo(null);
