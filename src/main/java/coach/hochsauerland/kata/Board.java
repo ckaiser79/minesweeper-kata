@@ -1,0 +1,42 @@
+package coach.hochsauerland.kata;
+
+
+class Board {
+    private final int rows;
+    private final int cols;
+    private final Type[][] cells;
+
+    Board(int rows, int cols) {
+        this.rows = rows;
+        this.cols = cols;
+        this.cells = new Type[rows][cols];
+        initBoard();
+    }
+
+    private void initBoard() {
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                cells[r][c] = Type.SAFE;
+            }
+        }
+    }
+
+    void placeMine(int row, int col) {
+        cells[row][col] = Type.MINE;
+    }
+
+    void placeLandscape(int row, int col) {
+        cells[row][col] = Type.LANDSCAPE;
+    }
+
+    PlayerBoard createPlayerBoard() {
+
+        final var copy = new Type[rows][cols];
+
+        for (int r = 0; r < rows; r++) {
+            System.arraycopy(this.cells[r], 0, copy[r], 0, cols);
+        }
+
+        return new PlayerBoard(copy);
+    }
+}
