@@ -74,7 +74,8 @@ class BoardCanvas extends JPanel {
                 if (buttons[i][j] == source) {
 
                     try {
-                        final var cell = playerBoard.openCell(i, j);
+                        final var position = new Position(i, j);
+                        final var cell = playerBoard.openCell(position);
 
                         source.setText("" + cell.getAdjacentMines());
                         source.setBackground(Color.GRAY);

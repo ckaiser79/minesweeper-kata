@@ -29,12 +29,6 @@ public class PlayerBoard {
         return createCellBasedOneType(type, position);
     }
 
-    public Cell openCell(final int row, final int col) throws IllegalArgumentException, MineExplodedException {
-
-        final Position position = new Position(row, col);
-        return openCell(position);
-    }
-
     private Cell createCellBasedOneType(final Type type, final Position position) {
         if (type == Type.LANDSCAPE) {
             return LandscapeCell.INSTANCE;

@@ -15,18 +15,18 @@ class PlayerBoardTest {
 
     @Test
     void openCell_withMine() {
-        assertThatThrownBy(() -> playerBoard.openCell(0,0)).isInstanceOf(MineExplodedException.class);
+        assertThatThrownBy(() -> playerBoard.openCell(new Position(0,0))).isInstanceOf(MineExplodedException.class);
     }
 
     @Test
     void openCell_withMine_NotRepeatable() {
-        assertThatThrownBy(() -> playerBoard.openCell(0,0)).isInstanceOf(MineExplodedException.class);
-        assertThatThrownBy(() -> playerBoard.openCell(0,1)).isInstanceOf(GameNotRunningException.class);
+        assertThatThrownBy(() -> playerBoard.openCell(new Position(0,0))).isInstanceOf(MineExplodedException.class);
+        assertThatThrownBy(() -> playerBoard.openCell(new Position(0,1))).isInstanceOf(GameNotRunningException.class);
     }
 
     @Test
     void openCell_withLandscape() {
-        Cell cell = playerBoard.openCell(1,1);
+        Cell cell = playerBoard.openCell(new Position(1,1));
         assertThat(cell).isInstanceOf(LandscapeCell.class);
     }
 
