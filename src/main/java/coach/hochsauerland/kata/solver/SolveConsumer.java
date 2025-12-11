@@ -1,0 +1,99 @@
+package coach.hochsauerland.kata.solver;
+
+import coach.hochsauerland.kata.Cell;
+import coach.hochsauerland.kata.MineExplodedException;
+import coach.hochsauerland.kata.PlayerBoard;
+import coach.hochsauerland.kata.Position;
+import org.slf4j.Logger;
+
+import java.util.function.Consumer;
+import java.util.stream.Stream;
+
+import static org.slf4j.LoggerFactory.getLogger;
+
+public class SolveConsumer implements Consumer<CellWithPosition> {
+
+    private static final Logger logger = getLogger(SolveConsumer.class);
+
+    private final PlayerBoard playerBoard;
+    private final GameBoard gameBoard;
+
+    public SolveConsumer(final PlayerBoard playerBoard, final GameBoard gameBoard) {
+        this.playerBoard = playerBoard;
+        this.gameBoard = gameBoard;
+    }
+
+    @Override
+    public void accept(final CellWithPosition cell) {
+        doSolve(cell);
+    }
+
+    private void doSolve(final CellWithPosition source) throws MineExplodedException {
+
+        if (!(source.cell() instanceof ClosedSeaCell)) {
+            return;
+        }
+
+        // open all neighbours
+        final Position[] positionsInRange = playerBoard.neighboursInBoardRange(source.position());
+
+        final int adjacentMines = source.cell().adjacentMines();
+        logger.debug("source: {}, position: {}, adjacentMines: {}", source.cell().name(), source.position(), adjacentMines);
+
+        if (adjacentMines == 0) {
+
+            final Stream<Position> positions = Stream.of(positionsInRange);
+            positions
+                    .filter(this::isClosedCell)
+                    .forEach(this::openAndSolve);
+
+        } else {
+
+            final long countClosedFields = Stream.of(positionsInRange).filter(this::isClosedCell).count();
+            final long countMinedFields = Stream.of(positionsInRange).filter(this::isMinedCell).count();
+
+            logger.debug("countClosedFields: {}, countMinedFields: {}",
+                    countClosedFields, countMinedFields);
+
+            Stream.of(positionsInRange).forEach(position -> {
+
+                // all neighbours are mines
+                if (countClosedFields + countMinedFields == adjacentMines) {
+                    final Position[] neighbours = playerBoard.neighboursInBoardRange(position);
+                    Stream.of(neighbours).filter(this::isClosedCell).forEach(this::markMine);
+                }
+
+                // all mines are found
+                if (countMinedFields == adjacentMines) {
+                    final Position[] neighbours = playerBoard.neighboursInBoardRange(position);
+                    Stream.of(neighbours).filter(this::isClosedCell).forEach(this::openAndSolve);
+                }
+
+            });
+        }
+    }
+
+
+    private void markMine(final Position position) {
+        if (isClosedCell(position)) {
+            logger.trace("Marking mine: {}", position);
+            gameBoard.set(position, MinedCell.INSTANCE);
+        }
+    }
+
+    private boolean isMinedCell(Position position) {
+        return gameBoard.get(position) == MinedCell.INSTANCE;
+    }
+
+    private boolean isClosedCell(Position position) {
+        return gameBoard.get(position) == ClosedSeaCell.INSTANCE;
+    }
+
+    private void openAndSolve(Position position) {
+        if (isClosedCell(position)) {
+            final Cell openedCell = playerBoard.openCell(position);
+            doSolve(new CellWithPosition(openedCell, position));
+        }
+    }
+
+}
