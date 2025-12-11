@@ -18,9 +18,12 @@ class BoardCanvas extends JPanel {
     private final JButton[][] buttons;
 
     BoardCanvas(final PlayerBoard playerBoard) {
+
+        final BoardDimension boardDimension = playerBoard.getBoardDimensions();
+
         this.playerBoard = playerBoard;
-        this.buttons = new JButton[playerBoard.getRows()][playerBoard.getColumns()];
-        setLayout(new GridLayout(playerBoard.getRows(), playerBoard.getColumns()));
+        this.buttons = new JButton[boardDimension.rows()][boardDimension.columns()];
+        setLayout(new GridLayout(boardDimension.rows(), boardDimension.columns()));
 
         initBoard();
     }
@@ -36,16 +39,18 @@ class BoardCanvas extends JPanel {
     }
 
     private void initBoard() {
-        final int rows = playerBoard.getRows();
-        final int columns = playerBoard.getColumns();
+        final int rows = playerBoard.getBoardDimensions().rows();
+        final int columns = playerBoard.getBoardDimensions().columns();
 
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < columns; j++) {
-                JButton btn = new JButton();
+                final JButton btn = new JButton();
                 btn.setBackground(SEA_BACKGROUND);
                 btn.setPreferredSize(new Dimension(50, 50));
 
-                if (playerBoard.isLandscape(i,j)) {
+                final Position position = new Position(i, j);
+
+                if (playerBoard.isLandscape(position)) {
                     btn.setBackground(LAND_BACKGROUND);
                     btn.setEnabled(false);
                 } else {
@@ -59,8 +64,9 @@ class BoardCanvas extends JPanel {
     }
 
     private void handleClick(ActionEvent e) {
-        final int rows = playerBoard.getRows();
-        final int columns = playerBoard.getColumns();
+
+        final int rows = playerBoard.getBoardDimensions().rows();
+        final int columns = playerBoard.getBoardDimensions().columns();
 
         JButton source = (JButton) e.getSource();
         for (int i = 0; i < rows; i++) {

@@ -30,7 +30,6 @@ class AdjacentMinesCountBiFunctionTest {
         assertThat(count).isOne();
     }
 
-    @Disabled
     @Test
     void apply_countThree() {
         boardFactory.placeMine(new Position(0, 0));
