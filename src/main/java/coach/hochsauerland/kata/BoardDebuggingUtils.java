@@ -6,12 +6,9 @@ class BoardDebuggingUtils {
      * Output for debugging testcases
      */
     public static String asString(Type[][] cells) {
-        StringBuilder sb = new StringBuilder();
+        final var sb = new StringBuilder();
 
-        for (int y = 0; y < cells.length; y++) {
-            sb.append('-');
-        }
-        sb.append('\n');
+        sb.append("-".repeat(cells.length)).append('\n');
 
         for (int i = 0; i < cells.length; i++) {
             for (int j = 0; j < cells[i].length; j++) {
@@ -24,10 +21,7 @@ class BoardDebuggingUtils {
             sb.append('\n');
         }
 
-        for (int y = 0; y < cells.length; y++) {
-            sb.append('-');
-        }
-        sb.append('\n');
+        sb.append("-".repeat(cells.length)).append('\n');
 
         return sb.toString();
     }

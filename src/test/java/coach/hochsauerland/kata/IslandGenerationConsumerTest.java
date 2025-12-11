@@ -36,8 +36,8 @@ class IslandGenerationConsumerTest {
             }
         }
 
-        logger.info("island size: " + islandSize);
-        logger.info("cells: \n" + BoardDebuggingUtils.asString(types));
+        logger.info("island size: {}", islandSize);
+        logger.info("cells: \n{}", BoardDebuggingUtils.asString(types));
         
         assertThat(islandSize).isEqualTo(expectedIslandSize);
 

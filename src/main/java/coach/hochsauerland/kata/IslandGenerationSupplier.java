@@ -11,12 +11,8 @@ public class IslandGenerationSupplier implements Consumer<Type[][]> {
 
     private static final Logger logger = getLogger(IslandGenerationSupplier.class);
 
-    private int islandSize;
-    private Random islandGenerationRandom = new Random();
-
-    IslandGenerationSupplier() {
-        this.islandSize = 0;
-    }
+    private final int islandSize;
+    private final Random islandGenerationRandom = new Random();
 
     IslandGenerationSupplier(final int islandSize) {
         this.islandSize = islandSize;

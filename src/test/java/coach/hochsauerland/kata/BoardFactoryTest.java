@@ -6,7 +6,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class BoardFactoryTest {
 
-    private BoardFactory board = new BoardFactory(3,3);
+    private final BoardFactory board = new BoardFactory(3,3);
 
     @Test
     void createPlayerBoard() {
@@ -15,6 +15,6 @@ class BoardFactoryTest {
         board.placeMine(new Position(0,0));
 
         SeaCell seaCell = (SeaCell) playerBoard.openCell(0,0);
-        assertThat(seaCell.adjacentMines()).isEqualTo(0);
+        assertThat(seaCell.adjacentMines()).isZero();
     }
 }
