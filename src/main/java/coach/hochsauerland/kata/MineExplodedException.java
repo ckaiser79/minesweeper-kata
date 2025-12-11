@@ -1,4 +1,4 @@
 package coach.hochsauerland.kata;
 
-class MineExplodedException extends Exception {
+class MineExplodedException extends RuntimeException {
 }

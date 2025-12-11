@@ -1,12 +1,12 @@
 package coach.hochsauerland.kata;
 
 
-class Board {
+class BoardFactory {
     private final int rows;
     private final int cols;
     private final Type[][] cells;
 
-    Board(int rows, int cols) {
+    BoardFactory(int rows, int cols) {
         this.rows = rows;
         this.cols = cols;
         this.cells = new Type[rows][cols];

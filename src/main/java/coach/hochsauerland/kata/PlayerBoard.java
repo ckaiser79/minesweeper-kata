@@ -6,7 +6,13 @@ public class PlayerBoard {
     PlayerBoard(final Type[][] cells) {
         this.cells = cells;
     }
+
     int openCell(final int row, final int col) throws IllegalArgumentException, MineExplodedException {
-        throw new UnsupportedOperationException();
+        final var type = cells[row][col];
+        if(type == Type.MINE) {
+            throw new MineExplodedException();
+        }
+
+        return 0;
     }
 }
