@@ -4,6 +4,9 @@ package coach.hochsauerland.kata;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
+import java.util.Objects;
+
+import static java.util.Objects.requireNonNull;
 
 class BoardCanvas extends JPanel {
 
@@ -11,7 +14,7 @@ class BoardCanvas extends JPanel {
     private static final Color SEA_BACKGROUND = new Color(0,200,255);
     public static final int BOARD_SIZE = 10;
 
-    private final PlayerBoard playerBoard;
+    private final transient PlayerBoard playerBoard;
     private final JButton[][] buttons;
 
     BoardCanvas(final PlayerBoard playerBoard) {
@@ -73,6 +76,7 @@ class BoardCanvas extends JPanel {
                     catch(MineExplodedException ex) {
                         JOptionPane.showMessageDialog(this, ex.getMessage());
                         final var mineIcon = new ImageIcon(getClass().getResource("/images/mine.png"));
+                        requireNonNull(mineIcon);
 
                         // Größe anpassen, damit Icon sichtbar ist
                         Image scaled = mineIcon.getImage().getScaledInstance(40, 40, Image.SCALE_SMOOTH);
@@ -91,10 +95,10 @@ class BoardCanvas extends JPanel {
     static void showNewGame() {
 
         final JFrame frame = new JFrame("Minesweeper");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
 
         frame.add(new BoardCanvas(newGame()));
-        frame.setJMenuBar(new MinesweeperMenuBar(frame, () -> BoardCanvas.showNewGame()));
+        frame.setJMenuBar(new MinesweeperMenuBar(frame, BoardCanvas::showNewGame));
 
         frame.pack();
         frame.setLocationRelativeTo(null);

@@ -2,6 +2,10 @@ package coach.hochsauerland.kata;
 
 class BoardDebuggingUtils {
 
+    private BoardDebuggingUtils() {
+
+    }
+
     /**
      * Output for debugging testcases
      */

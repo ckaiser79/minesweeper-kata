@@ -59,11 +59,6 @@ class BoardFactory {
         return Arrays.deepToString(cells);
     }
 
-    @Deprecated
-    public boolean isSafeSeaCell(final int row, final int col) {
-        return cells[row][col] == Type.SAFE;
-    }
-
     public boolean isSafeSeaCell(final Position pos) {
         return cells[pos.row()][pos.col()] == Type.SAFE;
     }
