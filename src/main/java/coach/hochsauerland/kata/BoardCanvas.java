@@ -45,9 +45,19 @@ class BoardCanvas extends JPanel {
             for (int j = 0; j < cells[i].length; j++) {
                 if (buttons[i][j] == source) {
                     switch (cells[i][j]) {
-                        case SAFE -> source.setText(" ");
-                        case MINE -> source.setText("M");
-                        case LANDSCAPE -> source.setText("L");
+                        case SAFE -> {
+                            source.setText(" ");
+                            source.setBackground(Color.GRAY);
+                        }
+                        case MINE -> {
+                            final var mineIcon = new ImageIcon(getClass().getResource("/images/mine.png"));
+
+                            // Größe anpassen, damit Icon sichtbar ist
+                            Image scaled = mineIcon.getImage().getScaledInstance(40, 40, Image.SCALE_SMOOTH);
+                            source.setIcon(new ImageIcon(scaled));
+                            source.setText(""); // Text entfernen
+
+                        }
                     }
                     source.setEnabled(false);
                 }
