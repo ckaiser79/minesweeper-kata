@@ -1,6 +1,8 @@
 package coach.hochsauerland.kata;
 
 
+import java.util.Arrays;
+
 class BoardFactory {
 
     private final int rows;
@@ -39,5 +41,10 @@ class BoardFactory {
         }
 
         return new PlayerBoard(copy);
+    }
+
+    @Override
+    public String toString() {
+        return Arrays.deepToString(cells);
     }
 }
