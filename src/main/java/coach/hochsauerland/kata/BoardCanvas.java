@@ -7,8 +7,10 @@ import java.awt.event.ActionEvent;
 
 class BoardCanvas extends JPanel {
 
-    public static final Color LAND_BACKGROUND = new Color(0, 120, 0);
-    public static final Color SEA_BACKGROUND = new Color(0,200,255);
+    private static final Color LAND_BACKGROUND = new Color(0, 120, 0);
+    private static final Color SEA_BACKGROUND = new Color(0,200,255);
+    public static final int BOARD_SIZE = 10;
+
     private final PlayerBoard playerBoard;
     private final JButton[][] buttons;
 
@@ -16,6 +18,7 @@ class BoardCanvas extends JPanel {
         this.playerBoard = playerBoard;
         this.buttons = new JButton[playerBoard.getRows()][playerBoard.getColumns()];
         setLayout(new GridLayout(playerBoard.getRows(), playerBoard.getColumns()));
+
         initBoard();
     }
 
@@ -62,8 +65,9 @@ class BoardCanvas extends JPanel {
                 if (buttons[i][j] == source) {
 
                     try {
-                        playerBoard.openCell(i, j);
-                        source.setText("");
+                        final var cell = playerBoard.openCell(i, j);
+
+                        source.setText("" + cell.getAdjacentMines());
                         source.setBackground(Color.GRAY);
                     }
                     catch(MineExplodedException ex) {
@@ -85,12 +89,29 @@ class BoardCanvas extends JPanel {
     }
 
     static void show(final PlayerBoard playerBoard) {
-        JFrame frame = new JFrame("Minesweeper");
+
+        final JFrame frame = new JFrame("Minesweeper");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.add(new BoardCanvas(playerBoard));
+
+        frame.add(new BoardCanvas(newGame()));
+        //frame.setJMenuBar(new MinesweeperMenuBar(frame, () -> BoardCanvas.show(newGame())));
+
         frame.pack();
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
+
+    }
+
+    private static PlayerBoard newGame() {
+
+        BoardFactory boardFactory = new BoardFactory(BOARD_SIZE, BOARD_SIZE);
+
+        new SimpleIslandGenerationSupplier(5)
+                .andThen(new RandomMineConsumer(10))
+                .accept(boardFactory);
+
+        return boardFactory.createPlayerBoard();
+
     }
 
 }

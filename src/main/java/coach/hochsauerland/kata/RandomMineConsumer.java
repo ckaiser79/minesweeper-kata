@@ -2,8 +2,9 @@ package coach.hochsauerland.kata;
 
 
 import java.util.Random;
+import java.util.function.Consumer;
 
-class RandomMineConsumer {
+class RandomMineConsumer implements Consumer<BoardFactory> {
     private final int mineCount;
     private final Random random = new Random();
 
@@ -11,7 +12,8 @@ class RandomMineConsumer {
         this.mineCount = mineCount;
     }
 
-    void accept(BoardFactory board) {
+    @Override
+    public void accept(BoardFactory board) {
         int placed = 0;
         while (placed < mineCount) {
             int row = random.nextInt(5);

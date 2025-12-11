@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.function.Consumer;
 
-class SimpleIslandGenerationSupplier implements Consumer<Type[][]> {
+class SimpleIslandGenerationSupplier implements Consumer<BoardFactory> {
 
     private final int expectedIslandSize;
     private final Random random = new Random();
@@ -15,7 +15,11 @@ class SimpleIslandGenerationSupplier implements Consumer<Type[][]> {
     }
 
     @Override
-    public void accept(Type[][] types) {
+    public void accept(final BoardFactory boardFactory) {
+        acceptTypes(boardFactory.getCells());
+    }
+
+    public void acceptTypes(Type[][] types) {
 
         int rows = types.length;
         int cols = types[0].length;

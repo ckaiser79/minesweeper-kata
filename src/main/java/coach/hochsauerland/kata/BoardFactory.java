@@ -51,4 +51,11 @@ class BoardFactory {
     public boolean isSafeSeaCell(final int row, final int col) {
         return cells[row][col] == Type.SAFE;
     }
+
+    /**
+     * not public
+     */
+    public Type[][] getCells() {
+        return cells;
+    }
 }
