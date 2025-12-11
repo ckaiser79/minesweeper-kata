@@ -16,8 +16,6 @@ class IslandGenerationSupplierTest {
     
     private IslandGenerationSupplier  supplier;
 
-
-    @Disabled("broken")
     @ParameterizedTest
     @ValueSource(ints = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10})
     void generateIsland_ManuelReview(int expectedIslandSize) {
