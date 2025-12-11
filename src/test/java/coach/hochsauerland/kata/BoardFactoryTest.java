@@ -14,7 +14,7 @@ class BoardFactoryTest {
         final var playerBoard = board.createPlayerBoard();
         board.placeMine(0,0);
 
-        int adjacentMines = playerBoard.openCell(0,0);
-        assertThat(adjacentMines).isEqualTo(0);
+        SeaCell seaCell = (SeaCell) playerBoard.openCell(0,0);
+        assertThat(seaCell.adjacentMines()).isEqualTo(0);
     }
 }

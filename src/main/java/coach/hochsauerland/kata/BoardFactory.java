@@ -2,6 +2,7 @@ package coach.hochsauerland.kata;
 
 
 class BoardFactory {
+
     private final int rows;
     private final int cols;
     private final Type[][] cells;

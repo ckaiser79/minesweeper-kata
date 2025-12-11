@@ -7,7 +7,7 @@ public class PlayerBoard {
         this.cells = cells;
     }
 
-    int openCell(final int row, final int col) throws IllegalArgumentException, MineExplodedException {
+    Cell openCell(final int row, final int col) throws IllegalArgumentException, MineExplodedException {
 
         final var type = cells[row][col];
 
@@ -15,6 +15,6 @@ public class PlayerBoard {
             throw new MineExplodedException();
         }
 
-        return 0;
+        return type == Type.LANDSCAPE ? LandscapeCell.INSTANCE : new SeaCell(0);
     }
 }

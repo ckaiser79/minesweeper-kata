@@ -2,6 +2,7 @@ package coach.hochsauerland.kata;
 
 import org.junit.jupiter.api.Test;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class PlayerBoardTest {
@@ -15,6 +16,12 @@ class PlayerBoardTest {
     @Test
     void openCell_withMine() {
         assertThatThrownBy(() -> playerBoard.openCell(0,0)).isInstanceOf(MineExplodedException.class);
+    }
+
+    @Test
+    void openCell_withLandscape() {
+        Cell cell = playerBoard.openCell(1,1);
+        assertThat(cell).isInstanceOf(LandscapeCell.class);
     }
 
 }
