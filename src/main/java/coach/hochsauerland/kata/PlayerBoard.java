@@ -8,7 +8,9 @@ public class PlayerBoard {
     }
 
     int openCell(final int row, final int col) throws IllegalArgumentException, MineExplodedException {
+
         final var type = cells[row][col];
+
         if(type == Type.MINE) {
             throw new MineExplodedException();
         }
