@@ -4,7 +4,7 @@ package coach.hochsauerland.kata;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
-import java.util.Objects;
+import java.net.URL;
 
 import static java.util.Objects.requireNonNull;
 
@@ -74,9 +74,13 @@ class BoardCanvas extends JPanel {
                         source.setBackground(Color.GRAY);
                     }
                     catch(MineExplodedException ex) {
+
                         JOptionPane.showMessageDialog(this, ex.getMessage());
-                        final var mineIcon = new ImageIcon(getClass().getResource("/images/mine.png"));
-                        requireNonNull(mineIcon);
+
+                        final URL resource = getClass().getResource("/images/mine.png");
+                        requireNonNull(resource);
+
+                        final var mineIcon = new ImageIcon(resource);
 
                         // Größe anpassen, damit Icon sichtbar ist
                         Image scaled = mineIcon.getImage().getScaledInstance(40, 40, Image.SCALE_SMOOTH);
