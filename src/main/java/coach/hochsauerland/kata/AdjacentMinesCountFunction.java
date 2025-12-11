@@ -10,13 +10,10 @@ class AdjacentMinesCountBiFunction implements BiFunction<PlayerBoard, Position, 
 
         final var boardDimensions = playerBoard.getBoardDimensions();
 
-        Arrays.stream(position.possibleNeighbours())
+        return Long.valueOf(Arrays.stream(position.possibleNeighbours())
                 .filter(neighbour -> neighbour.row() >= 0 && neighbour.col() >= 0)
                 .filter(neighbour -> neighbour.row() < boardDimensions.rows() && neighbour.col() < boardDimensions.columns())
                 .filter(neighbour -> playerBoard.isMine(neighbour))
-                .count();
-
-
-        return 0;
+                .count()).intValue();
     }
 }

@@ -20,7 +20,6 @@ class AdjacentMinesCountBiFunctionTest {
         assertThat(count).isZero();
     }
 
-    @Disabled
     @Test
     void apply_countOne() {
 
