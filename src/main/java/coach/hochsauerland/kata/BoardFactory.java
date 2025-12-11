@@ -1,9 +1,15 @@
 package coach.hochsauerland.kata;
 
 
+import org.slf4j.Logger;
+
 import java.util.Arrays;
 
+import static org.slf4j.LoggerFactory.getLogger;
+
 class BoardFactory {
+
+    private static final Logger logger = getLogger(BoardFactory.class);
 
     private final int rows;
     private final int columns;
@@ -40,7 +46,12 @@ class BoardFactory {
             System.arraycopy(this.cells[r], 0, copy[r], 0, columns);
         }
 
-        return new PlayerBoard(copy);
+        final PlayerBoard playerBoard = new PlayerBoard(copy);
+        if(logger.isTraceEnabled()) {
+            logger.trace("<< createPlayerBoard() : \n{}", playerBoard);
+        }
+
+        return playerBoard;
     }
 
     @Override

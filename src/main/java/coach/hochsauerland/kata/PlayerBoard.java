@@ -40,4 +40,9 @@ public class PlayerBoard {
     public boolean isLandscape(final int row, final int col) {
         return cells[row][col] == Type.LANDSCAPE;
     }
+
+    @Override
+    public String toString() {
+        return BoardDebuggingUtils.asString(cells);
+    }
 }

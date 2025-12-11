@@ -88,7 +88,7 @@ class BoardCanvas extends JPanel {
         }
     }
 
-    static void show(final PlayerBoard playerBoard) {
+    static void showNewGame() {
 
         final JFrame frame = new JFrame("Minesweeper");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
