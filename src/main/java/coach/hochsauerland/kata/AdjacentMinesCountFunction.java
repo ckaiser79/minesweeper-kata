@@ -1,18 +1,11 @@
 package coach.hochsauerland.kata;
 
-import java.util.function.Function;
+import java.util.function.BiFunction;
 
-class AdjacentMinesCountFunction implements Function<Position, Integer> {
-
-    private final PlayerBoard playerBoard;
-
-    public AdjacentMinesCountFunction(final PlayerBoard playerBoard) {
-        this.playerBoard = playerBoard;
-    }
+class AdjacentMinesCountBiFunction implements BiFunction<PlayerBoard, Position, Integer> {
 
     @Override
-    public Integer apply(final Position position) {
-
-        return -1;
+    public Integer apply(final PlayerBoard playerBoard, final Position position) {
+        return 0;
     }
 }
