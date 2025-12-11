@@ -16,25 +16,19 @@ class SimpleIslandGenerationConsumer implements Consumer<BoardFactory> {
 
     @Override
     public void accept(final BoardFactory boardFactory) {
-        acceptTypes(boardFactory);
-    }
-
-    public void acceptTypes(final BoardFactory boardFactory) {
 
         if (expectedIslandSize <= 0) {
             return;
         }
 
-        final var  types =  boardFactory.getCells();
         final var boardDimension = boardFactory.getBoardDimensions();
 
         // Startpunkt für die Insel
         int startX = random.nextInt(boardDimension.rows());
         int startY = random.nextInt(boardDimension.columns());
         final var startPosition = new Position(startX, startY);
-        boardFactory.placeLandscape(startPosition);
 
-        types[startX][startY] = Type.LANDSCAPE;
+        boardFactory.placeLandscape(startPosition);
 
         int placed = 1;
         List<int[]> frontier = new ArrayList<>();
@@ -46,7 +40,9 @@ class SimpleIslandGenerationConsumer implements Consumer<BoardFactory> {
 
             if (!neighbors.isEmpty()) {
                 int[] next = neighbors.get(random.nextInt(neighbors.size()));
-                types[next[0]][next[1]] = Type.LANDSCAPE;
+
+                boardFactory.placeLandscape(new Position(next[0], next[1]));
+
                 frontier.add(next);
                 placed++;
             }

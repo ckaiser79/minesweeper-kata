@@ -12,7 +12,7 @@ class BoardCanvas extends JPanel {
 
     private static final Color LAND_BACKGROUND = new Color(0, 120, 0);
     private static final Color SEA_BACKGROUND = new Color(0,200,255);
-    public static final int BOARD_SIZE = 10;
+
 
     private final transient PlayerBoard playerBoard;
     private final JButton[][] buttons;
@@ -108,24 +108,14 @@ class BoardCanvas extends JPanel {
         final JFrame frame = new JFrame("Minesweeper");
         frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
 
-        frame.add(new BoardCanvas(newGame()));
+        final var playerBoard = new Game().newGame(10,10,10,5);
+
+        frame.add(new BoardCanvas(playerBoard));
         frame.setJMenuBar(new MinesweeperMenuBar(frame, BoardCanvas::showNewGame));
 
         frame.pack();
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
-
-    }
-
-    private static PlayerBoard newGame() {
-
-        BoardFactory boardFactory = new BoardFactory(BOARD_SIZE, BOARD_SIZE);
-
-        new SimpleIslandGenerationConsumer(5)
-                .andThen(new RandomMineConsumer(10))
-                .accept(boardFactory);
-
-        return boardFactory.createPlayerBoard();
 
     }
 

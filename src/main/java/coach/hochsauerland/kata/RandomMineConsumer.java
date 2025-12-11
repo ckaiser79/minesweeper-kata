@@ -29,7 +29,7 @@ class RandomMineConsumer implements Consumer<BoardFactory> {
 
             final var position = new Position(row, col);
 
-            if(!board.isSafeSeaCell(position)) {
+            if(board.isSafeSeaCell(position)) {
                 board.placeMine(position);
                 placed++;
             }
