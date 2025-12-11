@@ -1,9 +1,15 @@
 package coach.hochsauerland.kata;
 
+import org.slf4j.Logger;
+
+import static org.slf4j.LoggerFactory.getLogger;
+
 /**
  * The board is just a copy for the client, where access to the data is not possible.
  */
 public class PlayerBoard {
+
+    private static final Logger logger = getLogger(PlayerBoard.class);
 
     private final Type[][] cells;
     private boolean gameIsRunning;
@@ -60,5 +66,18 @@ public class PlayerBoard {
 
     public boolean isMine(final Position position) {
         return cells[position.row()][position.col()] == Type.MINE;
+    }
+
+    public void validate(final Type[][] result) {
+        for(int row = 0; row < cells.length; row++) {
+            for(int col = 0; col < cells[0].length; col++) {
+                if(result[row][col] == cells[row][col]) {
+                    logger.info("OK row {}, col {}", row, col);
+                }
+                if(result[row][col] != cells[row][col]) {
+                    logger.error("row {}, col {} is {} / {}", row, col, result[row][col], cells[row][col]);
+                }
+            }
+        }
     }
 }
