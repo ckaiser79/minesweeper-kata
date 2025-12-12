@@ -6,6 +6,7 @@ import coach.hochsauerland.kata.PlayerBoard;
 import coach.hochsauerland.kata.Position;
 import org.slf4j.Logger;
 
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.function.Consumer;
@@ -35,7 +36,12 @@ public class SolveConsumer implements Consumer<CellWithPosition> {
 
         // finde startposition mit angrenzenden Minen, die offen sind
         // prüfe und gehe auf weiteres Feld mit angrenzenden Minen,
-       logger.info("" + fieldsWithAdjacentMines);//.forEach(position -> doSolve(new CellWithPosition(gameBoard.get(position), position)));
+       logger.info("" + fieldsWithAdjacentMines);
+
+       Set<Position> copy = new HashSet<>(fieldsWithAdjacentMines);
+       fieldsWithAdjacentMines.stream().forEach(item -> copy.add(item));
+
+       copy.stream().forEach(position -> doSolve(new CellWithPosition(gameBoard.get(position), position)));
 
     }
 
