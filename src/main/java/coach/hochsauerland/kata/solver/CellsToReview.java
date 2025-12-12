@@ -42,4 +42,9 @@ public class CellsToReview {
     public int size() {
         return fieldsWithAdjacentMines.size();
     }
+
+    @Override
+    public String toString() {
+        return  fieldsWithAdjacentMines.toString();
+    }
 }

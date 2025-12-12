@@ -18,10 +18,15 @@ public class SolveConsumer implements Consumer<CellWithPosition> {
     private final CellsToReview cellsToReview = new CellsToReview();
     private final PlayerBoard playerBoard;
     private final GameBoard gameBoard;
+    private int maxRepetiotions = 20;
 
     public SolveConsumer(final PlayerBoard playerBoard, final GameBoard gameBoard) {
         this.playerBoard = playerBoard;
         this.gameBoard = gameBoard;
+    }
+
+    public void setMaxRepetiotions(final int maxRepetiotions) {
+        this.maxRepetiotions = maxRepetiotions;
     }
 
     @Override
@@ -31,12 +36,15 @@ public class SolveConsumer implements Consumer<CellWithPosition> {
         cellsToReview.add(cell.position());
 
         int counter = 0;
-        while (!cellsToReview.isEmpty() || counter < 10) {
-            logger.info("Start review of {} items", cellsToReview.size());
+        while (!cellsToReview.isEmpty() && counter < maxRepetiotions) {
+            logger.info("Start review of {} items, counter={}", cellsToReview.size(), counter);
             cellsToReview.copyAsStream()
                     .forEach(position -> doSolve(new CellWithPosition(gameBoard.get(position), position)));
             counter++;
         }
+
+        logger.debug("Set: {}", cellsToReview);
+
     }
 
 
@@ -111,10 +119,9 @@ public class SolveConsumer implements Consumer<CellWithPosition> {
 
     private void openAndSolve(Position position) {
 
-        logger.debug("Opening: {} -> {}", position, gameBoard.get(position));
+        logger.trace(">> openAndResolve({})", position);
 
         if (isClosedCell(position)) {
-            //logger.debug("\n{}", playerBoard);
 
             final Cell openedCell = playerBoard.openCell(position);
             gameBoard.set(position, openedCell);
