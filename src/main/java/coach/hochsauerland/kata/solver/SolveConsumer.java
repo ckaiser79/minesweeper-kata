@@ -6,6 +6,8 @@ import coach.hochsauerland.kata.PlayerBoard;
 import coach.hochsauerland.kata.Position;
 import org.slf4j.Logger;
 
+import java.util.HashSet;
+import java.util.Set;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
@@ -14,6 +16,8 @@ import static org.slf4j.LoggerFactory.getLogger;
 public class SolveConsumer implements Consumer<CellWithPosition> {
 
     private static final Logger logger = getLogger(SolveConsumer.class);
+
+    private Set<Position> fieldsWithAdjacentMines = new HashSet<>();
 
     private final PlayerBoard playerBoard;
     private final GameBoard gameBoard;
@@ -25,13 +29,25 @@ public class SolveConsumer implements Consumer<CellWithPosition> {
 
     @Override
     public void accept(final CellWithPosition cell) {
-        doSolve(cell);
+        fieldsWithAdjacentMines.clear();
+
+        doSolve(cell); // initiales Feld
+
+        // finde startposition mit angrenzenden Minen, die offen sind
+        // prüfe und gehe auf weiteres Feld mit angrenzenden Minen,
+       logger.info("" + fieldsWithAdjacentMines);//.forEach(position -> doSolve(new CellWithPosition(gameBoard.get(position), position)));
+
     }
 
     private void doSolve(final CellWithPosition source) throws MineExplodedException {
 
         // open all neighbours
         final Position[] adjacentToSource = playerBoard.neighboursInBoardRange(source.position());
+
+        if(noClosedNeighbourAvailable(adjacentToSource)) {
+            fieldsWithAdjacentMines.remove(source.position());
+            return;
+        }
 
         final int adjacentMines = source.cell().adjacentMines();
         logger.debug("source: {}, position: {}, adjacentMines: {}", source.cell().name(), source.position(), adjacentMines);
@@ -44,6 +60,8 @@ public class SolveConsumer implements Consumer<CellWithPosition> {
                     .forEach(this::openAndSolve);
 
         } else {
+
+            fieldsWithAdjacentMines.add(source.position());
 
             final long countClosedFields = Stream.of(adjacentToSource).filter(this::isClosedCell).count();
             final long countMinedFields = Stream.of(adjacentToSource).filter(this::isMinedCell).count();
@@ -58,15 +76,17 @@ public class SolveConsumer implements Consumer<CellWithPosition> {
                     final Position[] neighbours = playerBoard.neighboursInBoardRange(position);
                     Stream.of(neighbours).filter(this::isClosedCell).forEach(this::markMine);
                 }
-
                 // all mines are found
-                if (countMinedFields == adjacentMines) {
+                else if (countMinedFields == adjacentMines) {
                     final Position[] neighbours = playerBoard.neighboursInBoardRange(position);
                     Stream.of(neighbours).filter(this::isClosedCell).forEach(this::openAndSolve);
                 }
-
             });
         }
+    }
+
+    private boolean noClosedNeighbourAvailable(final Position[] adjacentToSource) {
+        return Stream.of(adjacentToSource).filter(this::isClosedCell).findAny().isEmpty();
     }
 
 
