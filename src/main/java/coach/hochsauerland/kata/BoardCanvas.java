@@ -1,26 +1,29 @@
 package coach.hochsauerland.kata;
 
 
+import coach.hochsauerland.kata.solver.CellWithPosition;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.net.URL;
 import java.util.Arrays;
+import java.util.stream.Stream;
 
 import static java.util.Objects.requireNonNull;
 
-class BoardCanvas extends JPanel {
+class BoardCanvas extends JPanel implements OnCellOpenRequestListener {
 
     private static final Color LAND_BACKGROUND = new Color(0, 120, 0);
     private static final Color SEA_BACKGROUND = new Color(0,200,255);
     private static final Color ZERO_MINES_BACKGROUND = new Color(0, 200, 10);
 
+    private transient PlayerBoard playerBoard;
+    private JButton[][] buttons;
 
-    private final transient PlayerBoard playerBoard;
-    private final JButton[][] buttons;
+    BoardCanvas() {
 
-    BoardCanvas(final PlayerBoard playerBoard) {
-
+        final var playerBoard = new Game().newGame(10, 10, 10, 5);
         final BoardDimension boardDimension = playerBoard.getBoardDimension();
 
         this.playerBoard = playerBoard;
@@ -163,26 +166,21 @@ class BoardCanvas extends JPanel {
         throw new IllegalArgumentException("unknown position for " + source);
     }
 
-    private static void revealZeroMinesAdjacent(final JButton source) {
+    private void revealZeroMinesAdjacent(final JButton source) {
         source.setText("");
         source.setBackground(ZERO_MINES_BACKGROUND);
     }
 
+    public PlayerBoard getPlayerBoard() {
+        return playerBoard;
+    }
 
+    public void setPlayerBoard(final PlayerBoard playerBoard) {
+        this.playerBoard = playerBoard;
+    }
 
-    static void showNewGame() {
-
-        final JFrame frame = new JFrame("Minesweeper");
-        frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-
-        final var playerBoard = new Game().newGame(10,10,10,5);
-
-        frame.add(new BoardCanvas(playerBoard));
-        frame.setJMenuBar(new MinesweeperMenuBar(frame, BoardCanvas::showNewGame));
-
-        frame.pack();
-        frame.setLocationRelativeTo(null);
-        frame.setVisible(true);
+    @Override
+    public void onCellOpened(final CellWithPosition cellWithPosition) {
 
     }
 }

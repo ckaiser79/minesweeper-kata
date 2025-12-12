@@ -2,19 +2,25 @@ package coach.hochsauerland.kata;
 
 import javax.swing.*;
 
-public class MinesweeperMenuBar extends JMenuBar {
+class MinesweeperMenuBar extends JMenuBar {
 
-    MinesweeperMenuBar(final JFrame parent, final Runnable restartAction) {
-        JMenu gameMenu = new JMenu("Spiel");
-        JMenuItem restartItem = new JMenuItem("Neu starten");
+    private final JMenu gameMenu = new JMenu("Minesweeper");
+private final JFrame parent;
 
-        restartItem.addActionListener(e -> {
-            parent.dispose();
-            restartAction.run();
+    MinesweeperMenuBar(final JFrame parent) {
+        this.parent = parent;
+        add(gameMenu);
+    }
+
+    public void addMenuItem(final String text, final Runnable action) {
+
+        final JMenuItem item = new JMenuItem(text);
+
+        item.addActionListener(e -> {
+            action.run();
         });
 
-        gameMenu.add(restartItem);
-        add(gameMenu);
+        gameMenu.add(item);
     }
 
 }

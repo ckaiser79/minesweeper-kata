@@ -4,10 +4,13 @@ package coach.hochsauerland.kata.solver;
 import coach.hochsauerland.kata.BoardDimension;
 import coach.hochsauerland.kata.Cell;
 import coach.hochsauerland.kata.MineExplodedException;
+import coach.hochsauerland.kata.OnCellOpenRequestListener;
 import coach.hochsauerland.kata.PlayerBoard;
 import coach.hochsauerland.kata.Position;
 import org.slf4j.Logger;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 import static org.slf4j.LoggerFactory.getLogger;
@@ -21,6 +24,8 @@ public class MinesweeperPuzzleSolvingService {
 
     private final Random random = new Random();
     private final PlayerBoard playerBoard;
+
+    private final List<OnCellOpenRequestListener> onCellOpenRequestListeners = new ArrayList<>();
 
     public MinesweeperPuzzleSolvingService(final PlayerBoard playerBoard) {
         this.playerBoard = playerBoard;
@@ -64,6 +69,10 @@ public class MinesweeperPuzzleSolvingService {
                 return new CellWithPosition(openedCell, startPosition);
             }
         }
+    }
+
+    public void registerListener(OnCellOpenRequestListener onCellOpenRequestListener) {
+        onCellOpenRequestListeners.add(onCellOpenRequestListener);
     }
 
 }
