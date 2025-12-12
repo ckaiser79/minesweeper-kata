@@ -2,18 +2,13 @@ package de.continentale.vu.kata.minesweeper.domain;
 
 import de.continentale.vu.kata.minesweeper.GameNotRunningException;
 import de.continentale.vu.kata.minesweeper.MineExplodedException;
-import org.slf4j.Logger;
 
 import java.util.Arrays;
-
-import static org.slf4j.LoggerFactory.getLogger;
 
 /**
  * The board is just a copy for the client, where access to the data is not possible.
  */
 public class PlayerBoard {
-
-    private static final Logger logger = getLogger(PlayerBoard.class);
 
     private final Type[][] cells;
     private boolean gameIsRunning;

@@ -8,6 +8,7 @@ import de.continentale.vu.kata.minesweeper.domain.OnCellOpenRequestListener;
 import de.continentale.vu.kata.minesweeper.domain.PlayerBoard;
 import de.continentale.vu.kata.minesweeper.domain.Position;
 import de.continentale.vu.kata.minesweeper.solver.CellWithPosition;
+import org.slf4j.Logger;
 
 import javax.swing.*;
 import java.awt.*;
@@ -16,22 +17,24 @@ import java.net.URL;
 import java.util.Arrays;
 
 import static java.util.Objects.requireNonNull;
+import static org.slf4j.LoggerFactory.getLogger;
 
 class BoardCanvas extends JPanel implements OnCellOpenRequestListener {
+
+    private static final Logger logger = getLogger(BoardCanvas.class);
 
     private static final Color LAND_BACKGROUND = new Color(0, 120, 0);
     private static final Color SEA_BACKGROUND = new Color(0,200,255);
     private static final Color ZERO_MINES_BACKGROUND = new Color(0, 200, 10);
 
     private transient PlayerBoard playerBoard;
-    private JButton[][] buttons;
+    private final JButton[][] buttons;
 
     BoardCanvas() {
 
-        final var playerBoard = new Game().newGame(10, 10, 10, 5);
+        playerBoard = new Game().newGame(10, 10, 10, 5);
         final BoardDimension boardDimension = playerBoard.getBoardDimension();
 
-        this.playerBoard = playerBoard;
         this.buttons = new JButton[boardDimension.rows()][boardDimension.columns()];
         setLayout(new GridLayout(boardDimension.rows(), boardDimension.columns()));
 
@@ -40,9 +43,9 @@ class BoardCanvas extends JPanel implements OnCellOpenRequestListener {
 
     private void disableAllButtons() {
 
-        for (int i = 0; i < buttons.length; i++) {
-            for (int j = 0; j < buttons[i].length; j++) {
-                buttons[i][j].setEnabled(false);
+        for (final JButton[] button : buttons) {
+            for (final JButton jButton : button) {
+                jButton.setEnabled(false);
             }
         }
 
@@ -205,7 +208,7 @@ class BoardCanvas extends JPanel implements OnCellOpenRequestListener {
         try {
             Thread.sleep(500);
         } catch (InterruptedException e) {
-            throw new RuntimeException(e);
+            logger.info("Interrupted");
         }
 
     }

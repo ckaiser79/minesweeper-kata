@@ -29,7 +29,7 @@ public class CellsToReview {
 
     public Stream<Position> copyAsStream() {
         final Set<Position> copy = new HashSet<>(fieldsWithAdjacentMines);
-        fieldsWithAdjacentMines.stream().forEach(item -> copy.add(item));
+        copy.addAll(fieldsWithAdjacentMines);
 
         return copy.stream();
     }

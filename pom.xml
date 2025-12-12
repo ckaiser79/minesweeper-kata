@@ -18,8 +18,8 @@
     <mockito.version>5.21.0</mockito.version>
 
     <!-- temporary -->
-    <checkstyle.skip>true</checkstyle.skip>
-    <sonar.skip>true</sonar.skip>
+    <checkstyle.skip>false</checkstyle.skip>
+    <sonar.skip>false</sonar.skip>
   </properties>
 
   <dependencyManagement>

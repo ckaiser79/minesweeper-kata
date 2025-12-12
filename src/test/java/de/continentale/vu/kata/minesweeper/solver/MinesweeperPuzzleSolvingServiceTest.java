@@ -12,7 +12,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class MinesweeperPuzzleSolvingServiceTest {
 
-    private PlayerBoard playerBoard = new Game().newGame(10,10,10,6);
+    private final PlayerBoard playerBoard = new Game().newGame(10,10,10,6);
     private MinesweeperPuzzleSolvingService minesweeperPuzzleSolvingService;
 
     @Disabled("manual")
@@ -33,7 +33,9 @@ class MinesweeperPuzzleSolvingServiceTest {
         for (int i = 0; i < boardDimension.rows(); i++) {
             for (int j = 0; j < boardDimension.columns(); j++) {
                 final boolean isClosed = (gameBoard.get(new Position(i,j)) instanceof ClosedSeaCell);
-                assertThat(isClosed).isFalse().withFailMessage(() -> "" + gameBoard);
+                assertThat(isClosed)
+                        .withFailMessage(() -> "" + gameBoard)
+                        .isFalse();
             }
         }
 

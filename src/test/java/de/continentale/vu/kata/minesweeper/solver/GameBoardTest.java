@@ -11,7 +11,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class GameBoardTest {
 
-    private GameBoard gameBoard;
     private PlayerBoard playerBoard = new PlayerBoard(new Type[][]{
             new Type[] { Type.SAFE,Type.SAFE,Type.SAFE },
             new Type[] { Type.LANDSCAPE,Type.SAFE,Type.MINE },
@@ -20,7 +19,7 @@ class GameBoardTest {
 
     @Test
     void setAndGet() {
-        gameBoard = new GameBoard(playerBoard);
+        final GameBoard gameBoard = new GameBoard(playerBoard);
         var position = new Position(0, 0);
         final Cell cell = MinedCell.INSTANCE;
         gameBoard.set(position, cell);

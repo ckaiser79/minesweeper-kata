@@ -4,16 +4,14 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.slf4j.Logger;
 
-import java.util.function.Consumer;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.slf4j.LoggerFactory.getLogger;
 
-class IslandGenerationConsumerTest {
+class SimpleIslandGenerationConsumerTest {
 
-    private static final Logger logger = getLogger(IslandGenerationConsumerTest.class);
+    private static final Logger logger = getLogger(SimpleIslandGenerationConsumerTest.class);
 
-    private Consumer<BoardFactory> supplier;
+    private SimpleIslandGenerationConsumer islandGenerationConsumer;
 
     @ParameterizedTest
     @ValueSource(ints = {0, 1, 2, 3, 4, 5}) // more and test become flaky
@@ -21,9 +19,9 @@ class IslandGenerationConsumerTest {
     void generateIsland_ManualReview(int expectedIslandSize) {
 
         BoardFactory boardFactory = new BoardFactory(5, 5);
-        supplier = new SimpleIslandGenerationConsumer(expectedIslandSize);
+        islandGenerationConsumer = new SimpleIslandGenerationConsumer(expectedIslandSize);
 
-        supplier.accept(boardFactory);
+        islandGenerationConsumer.accept(boardFactory);
         final PlayerBoard playerBoard = boardFactory.createPlayerBoard();
         final BoardDimension boardDimension = playerBoard.getBoardDimension();
 

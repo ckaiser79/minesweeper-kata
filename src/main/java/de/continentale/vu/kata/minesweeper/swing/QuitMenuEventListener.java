@@ -13,10 +13,12 @@ record QuitMenuEventListener(JFrame parent) implements MenuListener {
 
     @Override
     public void menuDeselected(MenuEvent e) {
+        // just a button to exit the application
     }
 
     @Override
     public void menuCanceled(MenuEvent e) {
+        // just a button to exit the application
     }
 
     private void closeApplication(final JFrame parent) {

@@ -20,9 +20,7 @@ class MinesweeperMenuBar extends JMenuBar {
 
         final JMenuItem item = new JMenuItem(text);
 
-        item.addActionListener(e -> {
-            action.run();
-        });
+        item.addActionListener(e -> action.run());
 
         gameMenu.add(item);
     }
