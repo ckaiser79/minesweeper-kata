@@ -1,4 +1,4 @@
-package coach.hochsauerland.kata;
+package coach.hochsauerland.kata.domain;
 
 
 import org.slf4j.Logger;
@@ -7,7 +7,7 @@ import java.util.Arrays;
 
 import static org.slf4j.LoggerFactory.getLogger;
 
-class BoardFactory {
+public class BoardFactory {
 
     private static final Logger logger = getLogger(BoardFactory.class);
 
@@ -15,7 +15,7 @@ class BoardFactory {
     private final int columns;
     private final Type[][] cells;
 
-    BoardFactory(int rows, int cols) {
+    public BoardFactory(int rows, int cols) {
         this.rows = rows;
         this.columns = cols;
         this.cells = new Type[rows][cols];

@@ -1,6 +1,6 @@
 package coach.hochsauerland.kata.solver;
 
-import coach.hochsauerland.kata.Position;
+import coach.hochsauerland.kata.domain.Position;
 import org.slf4j.Logger;
 
 import java.util.HashSet;

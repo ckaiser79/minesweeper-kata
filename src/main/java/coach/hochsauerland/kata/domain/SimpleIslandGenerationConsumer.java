@@ -1,4 +1,4 @@
-package coach.hochsauerland.kata;
+package coach.hochsauerland.kata.domain;
 
 import java.util.ArrayList;
 import java.util.List;

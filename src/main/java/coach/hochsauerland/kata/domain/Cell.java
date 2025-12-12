@@ -1,4 +1,4 @@
-package coach.hochsauerland.kata;
+package coach.hochsauerland.kata.domain;
 
 public interface Cell {
     default int adjacentMines() { return -1; }

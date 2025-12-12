@@ -1,4 +1,4 @@
-package coach.hochsauerland.kata;
+package coach.hochsauerland.kata.domain;
 
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;

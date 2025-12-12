@@ -1,11 +1,11 @@
 package coach.hochsauerland.kata.solver;
 
-import coach.hochsauerland.kata.BoardDimension;
-import coach.hochsauerland.kata.Cell;
-import coach.hochsauerland.kata.LandscapeCell;
-import coach.hochsauerland.kata.PlayerBoard;
-import coach.hochsauerland.kata.Position;
-import coach.hochsauerland.kata.SeaCell;
+import coach.hochsauerland.kata.domain.BoardDimension;
+import coach.hochsauerland.kata.domain.Cell;
+import coach.hochsauerland.kata.domain.LandscapeCell;
+import coach.hochsauerland.kata.domain.PlayerBoard;
+import coach.hochsauerland.kata.domain.Position;
+import coach.hochsauerland.kata.domain.SeaCell;
 
 import java.util.stream.Stream;
 

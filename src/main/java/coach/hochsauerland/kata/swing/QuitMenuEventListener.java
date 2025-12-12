@@ -1,4 +1,4 @@
-package coach.hochsauerland.kata;
+package coach.hochsauerland.kata.swing;
 
 import javax.swing.*;
 import javax.swing.event.MenuEvent;

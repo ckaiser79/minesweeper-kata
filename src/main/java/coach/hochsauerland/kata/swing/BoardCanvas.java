@@ -1,6 +1,12 @@
-package coach.hochsauerland.kata;
+package coach.hochsauerland.kata.swing;
 
 
+import coach.hochsauerland.kata.domain.BoardDimension;
+import coach.hochsauerland.kata.domain.Game;
+import coach.hochsauerland.kata.MineExplodedException;
+import coach.hochsauerland.kata.domain.OnCellOpenRequestListener;
+import coach.hochsauerland.kata.domain.PlayerBoard;
+import coach.hochsauerland.kata.domain.Position;
 import coach.hochsauerland.kata.solver.CellWithPosition;
 
 import javax.swing.*;
@@ -8,7 +14,6 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.net.URL;
 import java.util.Arrays;
-import java.util.stream.Stream;
 
 import static java.util.Objects.requireNonNull;
 

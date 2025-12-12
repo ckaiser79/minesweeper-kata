@@ -1,5 +1,6 @@
-package coach.hochsauerland.kata;
+package coach.hochsauerland.kata.swing;
 
+import coach.hochsauerland.kata.domain.PlayerBoard;
 import coach.hochsauerland.kata.solver.MinesweeperPuzzleSolvingService;
 
 import javax.swing.*;

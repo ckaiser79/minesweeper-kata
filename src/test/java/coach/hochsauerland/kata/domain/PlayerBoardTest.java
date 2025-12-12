@@ -1,5 +1,7 @@
-package coach.hochsauerland.kata;
+package coach.hochsauerland.kata.domain;
 
+import coach.hochsauerland.kata.GameNotRunningException;
+import coach.hochsauerland.kata.MineExplodedException;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;

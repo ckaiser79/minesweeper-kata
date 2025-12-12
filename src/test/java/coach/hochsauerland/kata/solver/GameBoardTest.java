@@ -1,14 +1,13 @@
 package coach.hochsauerland.kata.solver;
 
-import coach.hochsauerland.kata.Cell;
-import coach.hochsauerland.kata.LandscapeCell;
-import coach.hochsauerland.kata.PlayerBoard;
-import coach.hochsauerland.kata.Position;
-import coach.hochsauerland.kata.Type;
+import coach.hochsauerland.kata.domain.Cell;
+import coach.hochsauerland.kata.domain.LandscapeCell;
+import coach.hochsauerland.kata.domain.PlayerBoard;
+import coach.hochsauerland.kata.domain.Position;
+import coach.hochsauerland.kata.domain.Type;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.*;
 
 class GameBoardTest {
 

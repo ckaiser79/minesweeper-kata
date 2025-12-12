@@ -1,9 +1,9 @@
 package coach.hochsauerland.kata.solver;
 
-import coach.hochsauerland.kata.Cell;
+import coach.hochsauerland.kata.domain.Cell;
 import coach.hochsauerland.kata.MineExplodedException;
-import coach.hochsauerland.kata.PlayerBoard;
-import coach.hochsauerland.kata.Position;
+import coach.hochsauerland.kata.domain.PlayerBoard;
+import coach.hochsauerland.kata.domain.Position;
 import org.slf4j.Logger;
 
 import java.util.function.Consumer;

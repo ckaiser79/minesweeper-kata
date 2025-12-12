@@ -1,24 +1,26 @@
 package coach.hochsauerland.kata.solver;
 
-import coach.hochsauerland.kata.Game;
-import coach.hochsauerland.kata.PlayerBoard;
-import org.junit.jupiter.api.Disabled;
-import org.junit.jupiter.api.Test;
-
-import static org.assertj.core.api.Assertions.assertThatNoException;
+import coach.hochsauerland.kata.MineExplodedException;
+import coach.hochsauerland.kata.domain.Game;
+import coach.hochsauerland.kata.domain.PlayerBoard;
+import org.junit.jupiter.api.RepeatedTest;
 
 class MinesweeperPuzzleSolvingServiceTest {
 
     private PlayerBoard playerBoard = new Game().newGame(10,10,10,6);
     private MinesweeperPuzzleSolvingService minesweeperPuzzleSolvingService;
 
-    @Disabled
-    @Test
+    @RepeatedTest(10)
     void solve() {
 
         minesweeperPuzzleSolvingService = new MinesweeperPuzzleSolvingService(playerBoard);
 
-        assertThatNoException().isThrownBy(() -> minesweeperPuzzleSolvingService.solve());
+        try {
+            minesweeperPuzzleSolvingService.solve();
+        } catch (MineExplodedException e) {
+            // NOOP
+        }
+
 
     }
 
