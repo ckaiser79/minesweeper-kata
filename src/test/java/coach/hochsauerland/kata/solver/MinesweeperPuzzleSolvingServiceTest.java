@@ -7,18 +7,18 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThatNoException;
 
-class BoardSolverTest {
+class MinesweeperPuzzleSolvingServiceTest {
 
     private PlayerBoard playerBoard = new Game().newGame(10,10,10,6);
-    private BoardSolver boardSolver;
+    private MinesweeperPuzzleSolvingService minesweeperPuzzleSolvingService;
 
     @Disabled
     @Test
     void solve() {
 
-        boardSolver = new BoardSolver(playerBoard);
+        minesweeperPuzzleSolvingService = new MinesweeperPuzzleSolvingService(playerBoard);
 
-        assertThatNoException().isThrownBy(() -> boardSolver.solve());
+        assertThatNoException().isThrownBy(() -> minesweeperPuzzleSolvingService.solve());
 
     }
 

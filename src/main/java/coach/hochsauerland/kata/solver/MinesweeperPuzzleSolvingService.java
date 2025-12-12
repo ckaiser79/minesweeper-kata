@@ -15,14 +15,14 @@ import static org.slf4j.LoggerFactory.getLogger;
 /**
  * Klasse löst ein Brett automatisch
  */
-public class BoardSolver {
+public class MinesweeperPuzzleSolvingService {
 
-    private static final Logger logger = getLogger(BoardSolver.class);
+    private static final Logger logger = getLogger(MinesweeperPuzzleSolvingService.class);
 
     private final Random random = new Random();
     private final PlayerBoard playerBoard;
 
-    public BoardSolver(final PlayerBoard playerBoard) {
+    public MinesweeperPuzzleSolvingService(final PlayerBoard playerBoard) {
         this.playerBoard = playerBoard;
     }
 
