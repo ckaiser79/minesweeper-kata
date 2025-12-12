@@ -9,4 +9,4 @@ This is an implementation of Minesweeper using JDK only. The classes are designe
 ## Local Test
 
 - Run `coach.hochsauerland.kata.MainSwingDemo` for a interactive swin gui.
-- Run `coach.hochsauerland.kata.solver.MinesweeperPuzzleSolvingServiceTest` for automatic puzzle resolving.
+- Run `solver.de.continentale.vu.kata.minesweeper.MinesweeperPuzzleSolvingServiceTest` for automatic puzzle resolving.
