@@ -6,8 +6,6 @@ import coach.hochsauerland.kata.PlayerBoard;
 import coach.hochsauerland.kata.Position;
 import org.slf4j.Logger;
 
-import java.util.HashSet;
-import java.util.Set;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
@@ -17,8 +15,7 @@ public class SolveConsumer implements Consumer<CellWithPosition> {
 
     private static final Logger logger = getLogger(SolveConsumer.class);
 
-    private Set<Position> fieldsWithAdjacentMines = new HashSet<>();
-
+    private final CellsToReview cellsToReview = new CellsToReview();
     private final PlayerBoard playerBoard;
     private final GameBoard gameBoard;
 
@@ -29,19 +26,19 @@ public class SolveConsumer implements Consumer<CellWithPosition> {
 
     @Override
     public void accept(final CellWithPosition cell) {
-        fieldsWithAdjacentMines.clear();
 
-        doSolve(cell); // initiales Feld
+        cellsToReview.clear();
+        cellsToReview.add(cell.position());
 
-        // finde startposition mit angrenzenden Minen, die offen sind
-        // prüfe und gehe auf weiteres Feld mit angrenzenden Minen,
-
-        final Set<Position> copy = new HashSet<>(fieldsWithAdjacentMines);
-       fieldsWithAdjacentMines.stream().forEach(item -> copy.add(item));
-
-       copy.stream().forEach(position -> doSolve(new CellWithPosition(gameBoard.get(position), position)));
-
+        int counter = 0;
+        while (!cellsToReview.isEmpty() || counter < 10) {
+            logger.info("Start review of {} items", cellsToReview.size());
+            cellsToReview.copyAsStream()
+                    .forEach(position -> doSolve(new CellWithPosition(gameBoard.get(position), position)));
+            counter++;
+        }
     }
+
 
     private void doSolve(final CellWithPosition source) throws MineExplodedException {
 
@@ -50,8 +47,8 @@ public class SolveConsumer implements Consumer<CellWithPosition> {
         // open all neighbours
         final Position[] adjacentToSource = playerBoard.neighboursInBoardRange(source.position());
 
-        if(noClosedNeighbourAvailable(adjacentToSource)) {
-            fieldsWithAdjacentMines.remove(source.position());
+        if (!containsClosedCell(adjacentToSource)) {
+            cellsToReview.remove(source.position());
             return;
         }
 
@@ -67,7 +64,7 @@ public class SolveConsumer implements Consumer<CellWithPosition> {
 
         } else {
 
-            fieldsWithAdjacentMines.add(source.position());
+            cellsToReview.add(source.position());
 
             Stream.of(adjacentToSource).filter(this::isClosedCell).forEach(position -> {
 
@@ -92,8 +89,8 @@ public class SolveConsumer implements Consumer<CellWithPosition> {
 
     }
 
-    private boolean noClosedNeighbourAvailable(final Position[] adjacentToSource) {
-        return Stream.of(adjacentToSource).filter(this::isClosedCell).findAny().isEmpty();
+    private boolean containsClosedCell(final Position[] adjacentToSource) {
+        return Stream.of(adjacentToSource).filter(this::isClosedCell).findAny().isPresent();
     }
 
 
