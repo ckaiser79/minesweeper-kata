@@ -26,6 +26,7 @@ public class MinesweeperPuzzleSolvingService {
     private final PlayerBoard playerBoard;
 
     private final List<OnCellOpenRequestListener> onCellOpenRequestListeners = new ArrayList<>();
+    private GameBoard gameBoard;
 
     public MinesweeperPuzzleSolvingService(final PlayerBoard playerBoard) {
         this.playerBoard = playerBoard;
@@ -36,7 +37,7 @@ public class MinesweeperPuzzleSolvingService {
 
     public void solve() throws MineExplodedException {
 
-        final GameBoard gameBoard = new GameBoard(playerBoard);
+        gameBoard = new GameBoard(playerBoard);
         final CellWithPosition cell = openRandomCell(playerBoard, gameBoard);
         gameBoard.set(cell.position(), cell.cell());
 
@@ -44,7 +45,7 @@ public class MinesweeperPuzzleSolvingService {
             SolveConsumer consumer = new SolveConsumer(playerBoard, gameBoard);
             consumer.accept(cell);
         } finally {
-            logger.info("gameBoard\n{}",gameBoard);
+            logger.info("gameBoard\n{}", gameBoard);
         }
     }
 
@@ -75,4 +76,7 @@ public class MinesweeperPuzzleSolvingService {
         onCellOpenRequestListeners.add(onCellOpenRequestListener);
     }
 
+    public GameBoard getGameBoard() {
+        return gameBoard;
+    }
 }

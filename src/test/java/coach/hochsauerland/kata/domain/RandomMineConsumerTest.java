@@ -17,7 +17,6 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 class RandomMineConsumerTest {
 
-
     @Mock
     private BoardFactory board;
     private RandomMineConsumer consumer;
