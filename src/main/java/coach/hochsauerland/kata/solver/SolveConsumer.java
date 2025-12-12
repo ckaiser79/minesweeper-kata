@@ -18,15 +18,15 @@ public class SolveConsumer implements Consumer<CellWithPosition> {
     private final CellsToReview cellsToReview = new CellsToReview();
     private final PlayerBoard playerBoard;
     private final GameBoard gameBoard;
-    private int maxRepetiotions = 20;
+    private int maxRepetitions = 20;
 
     public SolveConsumer(final PlayerBoard playerBoard, final GameBoard gameBoard) {
         this.playerBoard = playerBoard;
         this.gameBoard = gameBoard;
     }
 
-    public void setMaxRepetiotions(final int maxRepetiotions) {
-        this.maxRepetiotions = maxRepetiotions;
+    public void setMaxRepetitions(final int maxRepetitions) {
+        this.maxRepetitions = maxRepetitions;
     }
 
     @Override
@@ -36,17 +36,24 @@ public class SolveConsumer implements Consumer<CellWithPosition> {
         cellsToReview.add(cell.position());
 
         int counter = 0;
-        while (!cellsToReview.isEmpty() && counter < maxRepetiotions) {
-            logger.info("Start review of {} items, counter={}", cellsToReview.size(), counter);
-            cellsToReview.copyAsStream()
-                    .forEach(position -> doSolve(new CellWithPosition(gameBoard.get(position), position)));
+        while (shouldContinueResolving(counter)) {
+            reviewGameBoard(counter);
             counter++;
         }
 
-        logger.debug("Set: {}", cellsToReview);
+        logger.debug("Reviewset contains: {}", cellsToReview);
 
     }
 
+    private boolean shouldContinueResolving(final int counter) {
+        return !cellsToReview.isEmpty() && counter < maxRepetitions;
+    }
+
+    private void reviewGameBoard(final int counter) {
+        logger.info("Start review of {} items, counter={}", cellsToReview.size(), counter);
+        cellsToReview.copyAsStream()
+                .forEach(position -> doSolve(new CellWithPosition(gameBoard.get(position), position)));
+    }
 
     private void doSolve(final CellWithPosition source) throws MineExplodedException {
 
@@ -61,44 +68,51 @@ public class SolveConsumer implements Consumer<CellWithPosition> {
         }
 
         final int adjacentMines = source.cell().adjacentMines();
-        logger.debug("source: {}, position: {}, adjacentMines: {}", source.cell().name(), source.position(), adjacentMines);
+        if (logger.isDebugEnabled()) {
+            logger.debug("source: {}, position: {}, adjacentMines: {}", source.cell().name(), source.position(), adjacentMines);
+        }
 
         if (adjacentMines == 0) {
-
-            final Stream<Position> positions = Stream.of(adjacentToSource);
-            positions
-                    .filter(this::isClosedCell)
-                    .forEach(this::openAndSolve);
-
+            openAllNeighbours(adjacentToSource);
         } else {
 
             cellsToReview.add(source.position());
 
-            Stream.of(adjacentToSource).filter(this::isClosedCell).forEach(position -> {
+            final long countClosedFields = Stream.of(adjacentToSource).filter(this::isClosedCell).count();
+            final long countMinedFields = Stream.of(adjacentToSource).filter(this::isMinedCell).count();
 
-                final long countClosedFields = Stream.of(adjacentToSource).filter(this::isClosedCell).count();
-                final long countMinedFields = Stream.of(adjacentToSource).filter(this::isMinedCell).count();
+            logger.debug("countClosedFields: {}, countMinedFields: {}",
+                    countClosedFields, countMinedFields);
 
-                logger.debug("countClosedFields: {}, countMinedFields: {}",
-                        countClosedFields, countMinedFields);
-
-                // all mines are found
-                if (countMinedFields == adjacentMines) {
-                    openAndSolve(position);
-                }
-                // all neighbours are mines
-                else if (countClosedFields + countMinedFields == adjacentMines) {
-                    markMine(position);
-                }
-            });
+            Stream.of(adjacentToSource)
+                    .filter(this::isClosedCell)
+                    .forEach(position ->
+                            handleIdentifieableCells(position, countMinedFields, adjacentMines, countClosedFields)
+                    );
         }
 
         logger.trace("<< doSolve({})", source);
 
     }
 
+    private void handleIdentifieableCells(final Position position, final long countMinedFields, final int adjacentMines, final long countClosedFields) {
+        // all mines are found
+        if (countMinedFields == adjacentMines) {
+            openAndSolve(position);
+        }
+        // all neighbours are mines
+        else if (countClosedFields + countMinedFields == adjacentMines) {
+            markMine(position);
+        }
+    }
+
+    private void openAllNeighbours(final Position[] adjacentToSource) {
+        final Stream<Position> positions = Stream.of(adjacentToSource);
+        positions.filter(this::isClosedCell).forEach(this::openAndSolve);
+    }
+
     private boolean containsClosedCell(final Position[] adjacentToSource) {
-        return Stream.of(adjacentToSource).filter(this::isClosedCell).findAny().isPresent();
+        return Stream.of(adjacentToSource).anyMatch(this::isClosedCell);
     }
 
 
