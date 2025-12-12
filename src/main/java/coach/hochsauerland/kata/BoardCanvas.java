@@ -134,21 +134,25 @@ class BoardCanvas extends JPanel implements OnCellOpenRequestListener {
 
             JOptionPane.showMessageDialog(this, ex.getMessage());
 
-            final URL resource = getClass().getResource("/images/mine.png");
-            requireNonNull(resource);
-
-            final var mineIcon = new ImageIcon(resource);
-
-            // Größe anpassen, damit Icon sichtbar ist
-            Image scaled = mineIcon.getImage().getScaledInstance(40, 40, Image.SCALE_SMOOTH);
-            source.setIcon(new ImageIcon(scaled));
-            source.setText(""); // Text entfernen
+            revealMine(source);
 
             disableAllButtons();
         }
 
         source.setEnabled(false);
 
+    }
+
+    private void revealMine(final JButton source) {
+        final URL resource = getClass().getResource("/images/mine.png");
+        requireNonNull(resource);
+
+        final var mineIcon = new ImageIcon(resource);
+
+        // Größe anpassen, damit Icon sichtbar ist
+        Image scaled = mineIcon.getImage().getScaledInstance(40, 40, Image.SCALE_SMOOTH);
+        source.setIcon(new ImageIcon(scaled));
+        source.setText(""); // Text entfernen
     }
 
     private Position loadSourcePosition(final JButton source) {
@@ -181,6 +185,23 @@ class BoardCanvas extends JPanel implements OnCellOpenRequestListener {
 
     @Override
     public void onCellOpened(final CellWithPosition cellWithPosition) {
+
+        final JButton button = buttons[cellWithPosition.position().row()][cellWithPosition.position().col()];
+        final int adjacentMines = cellWithPosition.cell().adjacentMines();
+
+        if(adjacentMines == 0) {
+            revealZeroMinesAdjacent(button);
+        }
+
+        if(adjacentMines > 0) {
+            revealMinesAdjacent(button, adjacentMines);
+        }
+
+        try {
+            Thread.sleep(500);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
 
     }
 }
