@@ -61,7 +61,7 @@ public class GameBoard {
                 } else if (col instanceof ClosedSeaCell) {
                     sb.append(" ");
                 } else if (col instanceof MinedCell) {
-
+                    sb.append("M");
                 } else if (col instanceof SeaCell) {
                     sb.append(col.adjacentMines());
                 } else {

@@ -35,10 +35,12 @@ public class BoardSolver {
         final CellWithPosition cell = openRandomCell(playerBoard, gameBoard);
         gameBoard.set(cell.position(), cell.cell());
 
-        SolveConsumer consumer = new SolveConsumer(playerBoard, gameBoard);
-        consumer.accept(cell);
-
-        logger.info("gameBoard\n{}",gameBoard);
+        try {
+            SolveConsumer consumer = new SolveConsumer(playerBoard, gameBoard);
+            consumer.accept(cell);
+        } finally {
+            logger.info("gameBoard\n{}",gameBoard);
+        }
     }
 
     private CellWithPosition openRandomCell(final PlayerBoard playerBoard, final GameBoard gameBoard) {
