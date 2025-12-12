@@ -56,16 +56,12 @@ public class GameBoard {
             sb.append("|");
 
             Stream.of(row).forEach(col -> {
-                if (col instanceof LandscapeCell) {
-                    sb.append("L");
-                } else if (col instanceof ClosedSeaCell) {
-                    sb.append(" ");
-                } else if (col instanceof MinedCell) {
-                    sb.append("M");
-                } else if (col instanceof SeaCell) {
-                    sb.append(col.adjacentMines());
-                } else {
-                    sb.append("?");
+                switch (col) {
+                    case LandscapeCell landscapeCell -> sb.append("L");
+                    case ClosedSeaCell closedSeaCell -> sb.append(" ");
+                    case MinedCell minedCell -> sb.append("M");
+                    case SeaCell seaCell -> sb.append(col.adjacentMines());
+                    case null, default -> sb.append("?");
                 }
 
             });

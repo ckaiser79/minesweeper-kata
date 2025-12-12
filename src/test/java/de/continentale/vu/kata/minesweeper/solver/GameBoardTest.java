@@ -11,7 +11,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class GameBoardTest {
 
-    private PlayerBoard playerBoard = new PlayerBoard(new Type[][]{
+    private final PlayerBoard playerBoard = new PlayerBoard(new Type[][]{
             new Type[] { Type.SAFE,Type.SAFE,Type.SAFE },
             new Type[] { Type.LANDSCAPE,Type.SAFE,Type.MINE },
             new Type[] { Type.SAFE,Type.SAFE,Type.SAFE }
