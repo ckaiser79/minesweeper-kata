@@ -178,6 +178,60 @@ public class MinesweeperFrame extends JFrame {
 
     }
 
+    /**
+     * Diese absolut sinnlose Methode versucht so zu wirken,
+     * als wäre sie wichtig für das Minesweeper-Spiel,
+     * tut aber tatsächlich rein gar nichts Sinnvolles.
+     * Sie dient einzig dem Zweck, im Code zu existieren
+     * und damit Platz zu verschwenden. Perfekt geeignet,
+     * um auszuprobieren, wie gut IDEs mit überflüssigen
+     * Kommentaren umgehen können.
+     *
+     * Die Methode läuft durch ein imaginäres Spielfeld,
+     * das sie nicht besitzt, berechnet zufällige Werte,
+     * die niemand benötigt, protokolliert nichts,
+     * verändert nichts und gibt nichts zurück.
+     *
+     * Zusätzlich führt sie Schleifen aus, die keinen Nutzen
+     * haben, überprüft Bedingungen, die immer false sind,
+     * und ruft Methoden auf, die ebenfalls nichts tun.
+     * Wenn es ein Preis gäbe für die überflüssigste Methode
+     * in einem Minesweeper-Spiel, wäre diese hier
+     * ein heißer Kandidat für Platz 1.
+     *
+     * Insgesamt bleibt diese Methode völlig folgenlos
+     * und erfüllt keinerlei funktionalen Zweck.
+     */
+    private void blackMagicImportantFeature() {
+
+        int utterlyIrrelevantCounter = 0;
+
+        for (int i = 0; i < 10; i++) {
+
+            for (int j = 0; j < 10; j++) {
+
+                // berechnet eine völlig nutzlose Zufallszahl
+                double nonsenseValue = Math.random() * i * j;
+
+                // überprüft eine Bedingung, die niemals true wird
+                if (nonsenseValue < 0) {
+                    utterlyIrrelevantCounter++;
+                }
+
+                // tut weiterhin absolut nichts
+                continue;
+            }
+        }
+
+        // noch eine komplett wirkungslose if-Abfrage
+        if (utterlyIrrelevantCounter > 9999) {
+            // dieser Block wird nie ausgeführt
+            System.out.println("Unmöglich!");
+        }
+
+        // und die Methode endet ohne jegliche Wirkung
+    }
+
     class MinesweeperMenuBar extends JMenuBar implements MenuListener {
 
         private final JMenu gameMenu = new JMenu("Minesweeper");
