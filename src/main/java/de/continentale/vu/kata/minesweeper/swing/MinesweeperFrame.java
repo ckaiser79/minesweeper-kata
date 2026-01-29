@@ -24,11 +24,9 @@ import static org.slf4j.LoggerFactory.getLogger;
 
 public class MinesweeperFrame extends JFrame {
 
-
     private static final Color ZERO_MINES_BACKGROUND = new Color(0, 200, 10);
 
     class BoardCanvas extends JPanel implements OnCellOpenRequestListener {
-
 
         private static final Color LAND_BACKGROUND = new Color(0, 120, 0);
         private static final Color SEA_BACKGROUND = new Color(0, 200, 255);
@@ -36,8 +34,11 @@ public class MinesweeperFrame extends JFrame {
         private transient PlayerBoard playerBoard;
         private final JButton[][] buttons;
 
+        /**
+         * Konstruktor: Initialisiert ein neues Spielfeld (PlayerBoard),
+         * legt ein GridLayout an und ruft initBoard() zum Anlegen der Buttons auf.
+         */
         BoardCanvas() {
-
             playerBoard = new Game().newGame(10, 10, 10, 5);
             final BoardDimension boardDimension = playerBoard.getBoardDimension();
 
@@ -47,6 +48,10 @@ public class MinesweeperFrame extends JFrame {
             initBoard();
         }
 
+        /**
+         * Initialisiert das visuelle Board: Erstellt für jede Zellenposition
+         * einen JButton, setzt Farben und MouseListener und deaktiviert Landschafts-Felder.
+         */
         private void initBoard() {
             final int rows = playerBoard.getBoardDimension().rows();
             final int columns = playerBoard.getBoardDimension().columns();
@@ -71,14 +76,25 @@ public class MinesweeperFrame extends JFrame {
             }
         }
 
+        /**
+         * Getter: Gibt das aktuelle PlayerBoard (Spiellogik) zurück.
+         */
         public PlayerBoard getPlayerBoard() {
             return playerBoard;
         }
 
+        /**
+         * Setter: Setzt das PlayerBoard (Spiellogik), z. B. für neue Spiele.
+         */
         public void setPlayerBoard(final PlayerBoard playerBoard) {
             this.playerBoard = playerBoard;
         }
 
+        /**
+         * Callback aus dem Solver: Wird aufgerufen, wenn eine Zelle geöffnet werden soll.
+         * Aktualisiert den Button entsprechend der Anzahl benachbarter Minen und wartet kurz,
+         * um eine sichtbarere Schrittfolge bei der Lösung zu ermöglichen.
+         */
         @Override
         public void onCellOpened(final CellWithPosition cellWithPosition) {
 
@@ -105,10 +121,17 @@ public class MinesweeperFrame extends JFrame {
     private static final Logger logger = getLogger("FRAME");
     private BoardCanvas boardCanvas;
 
+    /**
+     * Einstiegspunkt der Anwendung: Erstellt das Hauptfenster MinesweeperFrame.
+     */
     public static void main(String[] args) {
         new MinesweeperFrame();
     }
 
+    /**
+     * Konstruktor des Hauptfensters: Setzt Titel, Standardverhalten beim Schließen,
+     * erstellt das BoardCanvas, setzt die Menüleiste und zeigt das Fenster an.
+     */
     public MinesweeperFrame() {
         super("Minesweeper");
 
@@ -129,16 +152,22 @@ public class MinesweeperFrame extends JFrame {
 
     }
 
+    /**
+     * Startet den Solver: Erstellt den Puzzle-Solving-Service für das aktuelle PlayerBoard
+     * und registriert das BoardCanvas als Listener, um visuelle Updates zu erhalten.
+     */
     void solvePuzzle() {
 
         final PlayerBoard playerBoard = boardCanvas.getPlayerBoard();
         final var service = new MinesweeperPuzzleSolvingService(playerBoard);
 
-
         service.registerListener(boardCanvas);
-
     }
 
+    /**
+     * Setzt das Spiel zurück: Entfernt das aktuelle BoardCanvas, erstellt ein neues,
+     * fügt es wieder ins Fenster ein und passt die Fenstergröße an.
+     */
     void resetGame() {
 
         remove(boardCanvas);
@@ -154,6 +183,10 @@ public class MinesweeperFrame extends JFrame {
         private final JMenu gameMenu = new JMenu("Minesweeper");
         private final Window parent;
 
+        /**
+         * Konstruktor: Erstellt die Menüleiste mit einem Spielmenü und einem Quit-Menü,
+         * das bei Auswahl die Anwendung schließt.
+         */
         public MinesweeperMenuBar(final JFrame parent) {
 
             final JMenu quitMenu = new JMenu("Quit");
@@ -165,32 +198,46 @@ public class MinesweeperFrame extends JFrame {
 
         }
 
+        /**
+         * Fügt dem Spielmenü einen Menüeintrag mit Text und auszuführender Aktion hinzu.
+         */
         public void addMenuItem(final String text, final Runnable action) {
             final JMenuItem item = new JMenuItem(text);
             item.addActionListener(e -> action.run());
             gameMenu.add(item);
         }
 
+        /**
+         * Wird aufgerufen, wenn das Quit-Menü selektiert wird: Schließt die Anwendung.
+         */
         @Override
         public void menuSelected(MenuEvent e) {
             closeApplication();
         }
 
+        /**
+         * Wird aufgerufen, wenn das Quit-Menü deselektiert wird (hier ohne weitere Aktion).
+         */
         @Override
         public void menuDeselected(MenuEvent e) {
             // just a button to exit the application
         }
 
+        /**
+         * Wird aufgerufen, wenn die Auswahl des Quit-Menüs abgebrochen wird (hier ohne weitere Aktion).
+         */
         @Override
         public void menuCanceled(MenuEvent e) {
             // just a button to exit the application
         }
 
+        /**
+         * Hilfsmethode: Versendet ein Fenster-Schließereignis an das Elternfenster.
+         */
         private void closeApplication() {
             this.parent.dispatchEvent(new java.awt.event.WindowEvent(this.parent, java.awt.event.WindowEvent.WINDOW_CLOSING));
         }
     }
-
 
     static class ButtonMouseListener extends MouseAdapter {
 
@@ -198,6 +245,10 @@ public class MinesweeperFrame extends JFrame {
         private final JButton[][] buttons;
         private final PlayerBoard playerBoard;
 
+        /**
+         * Konstruktor: Verknüpft den Listener mit dem BoardCanvas und den Buttons
+         * und holt sich das aktuelle PlayerBoard für die Logik.
+         */
         public ButtonMouseListener(final BoardCanvas boardCanvas, final JButton[][] buttons) {
             this.boardCanvas = requireNonNull(boardCanvas);
             this.buttons = requireNonNull(buttons);
@@ -205,6 +256,11 @@ public class MinesweeperFrame extends JFrame {
             this.playerBoard = boardCanvas.getPlayerBoard();
         }
 
+        /**
+         * Maus-Klick-Handler: Reagiert auf linke und rechte Mausklicks auf Spielfelder.
+         * Rechtsklick markiert eine vermutete Mine, Linksklick öffnet die Zelle und
+         * löst je nach Ergebnis UI-Updates (Zahlen, leere Felder, Explosion).
+         */
         @Override
         public void mouseClicked(final MouseEvent evt) {
 
@@ -247,6 +303,10 @@ public class MinesweeperFrame extends JFrame {
             }
         }
 
+        /**
+         * Öffnet ein zusammenhängendes sicheres Gebiet (adjacentMines == 0):
+         * Markiert die aktuelle Zelle als sicher und iteriert rekursiv über Nachbarn.
+         */
         private void revealSafeArea(final JButton source, final Position positionOfButton) {
             revealZeroMinesAdjacent(source);
 
@@ -257,12 +317,22 @@ public class MinesweeperFrame extends JFrame {
             }
         }
 
+        /**
+         * Markiert einen Button als vermutete Mine: Zeigt das Mine-Icon,
+         * färbt rot und deaktiviert den Button.
+         */
         private void markMineSuspected(final JButton source) {
             revealMine(source);
             source.setBackground(Color.RED);
             source.setEnabled(false);
         }
 
+        /**
+         * Rekursive Hilfsmethode für das Öffnen von Zellen:
+         * - Bei Zahlen (>0): Zeigt Zahl und kehrt zum vorherigen Pfad zurück.
+         * - Bei 0: Markiert sicher, deaktiviert, und ruft sich für alle Nachbarn auf.
+         * Die Parameter steuern den Rücksprung (lastPosition) und die Abbruchbedingung.
+         */
         private void handleClick(final Position position, final Position lastPosition) {
 
             // exit recursion
@@ -274,7 +344,6 @@ public class MinesweeperFrame extends JFrame {
 
                 final var cell = playerBoard.openCell(position);
                 final int adjacentMines = cell.adjacentMines();
-
 
                 if (adjacentMines > 0) {
                     revealMinesAdjacent(source, adjacentMines);
@@ -293,7 +362,10 @@ public class MinesweeperFrame extends JFrame {
 
         }
 
-
+        /**
+         * Zeigt auf dem gegebenen Button das Mine-Icon an (aus Ressourcen),
+         * skaliert es passend und entfernt ggf. vorhandenen Text.
+         */
         private void revealMine(final JButton source) {
             final URL resource = getClass().getResource("/images/mine.png");
             requireNonNull(resource);
@@ -306,7 +378,10 @@ public class MinesweeperFrame extends JFrame {
             source.setText(""); // Text entfernen
         }
 
-
+        /**
+         * Ermittelt die Position (Zeile/Spalte) eines Buttons im Buttons-Array.
+         * Wirft IllegalArgumentException, wenn die Position nicht zugeordnet werden kann.
+         */
         private Position loadSourcePosition(final JButton source) {
 
             final var boardDimension = playerBoard.getBoardDimension();
@@ -322,6 +397,10 @@ public class MinesweeperFrame extends JFrame {
             throw new IllegalArgumentException("unknown position for " + source);
         }
 
+        /**
+         * Deaktiviert sämtliche Buttons des Spielfelds, z. B. nach einer Explosion,
+         * um weitere Interaktionen zu verhindern.
+         */
         private void disableAllButtons() {
 
             for (final JButton[] button : buttons) {
@@ -331,16 +410,21 @@ public class MinesweeperFrame extends JFrame {
             }
 
         }
-
-
     }
 
+    /**
+     * Setzt eine geöffnete Zelle mit angrenzenden Minen: Zeigt die Anzahl,
+     * setzt Schrift auf fett und färbt den Hintergrund grau.
+     */
     public static void revealMinesAdjacent(final JButton source, final int adjacentMines) {
         source.setText("" + adjacentMines);
         source.setFont(new Font("Arial", Font.BOLD, 16));
         source.setBackground(Color.GRAY);
     }
 
+    /**
+     * Setzt eine sichere (0 angrenzende Minen) Zelle: Entfernt Text und färbt grün.
+     */
     public static void revealZeroMinesAdjacent(final JButton source) {
         source.setText("");
         source.setBackground(ZERO_MINES_BACKGROUND);
