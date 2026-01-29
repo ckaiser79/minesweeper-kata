@@ -28,7 +28,6 @@ class BoardCanvas extends JPanel implements OnCellOpenRequestListener {
 
     private static final Color LAND_BACKGROUND = new Color(0, 120, 0);
     private static final Color SEA_BACKGROUND = new Color(0,200,255);
-    private static final Color ZERO_MINES_BACKGROUND = new Color(0, 200, 10);
 
     private transient PlayerBoard playerBoard;
     private final JButton[][] buttons;
@@ -44,158 +43,28 @@ class BoardCanvas extends JPanel implements OnCellOpenRequestListener {
         initBoard();
     }
 
-    private void disableAllButtons() {
-
-        for (final JButton[] button : buttons) {
-            for (final JButton jButton : button) {
-                jButton.setEnabled(false);
-            }
-        }
-
-    }
-
     private void initBoard() {
         final int rows = playerBoard.getBoardDimension().rows();
         final int columns = playerBoard.getBoardDimension().columns();
-
-        final MouseListener mouseListener = new MouseAdapter() {
-            @Override
-            public void mouseClicked(final MouseEvent evt) {
-                final boolean isLeftButton = SwingUtilities.isLeftMouseButton(evt);
-                final boolean isRightButton = SwingUtilities.isRightMouseButton(evt);
-
-                logger.info("isLeftButton {}, isRightButton {}", isLeftButton, isRightButton);
-                logger.info("avt.button {}", evt.getButton());
-            }
-        };
 
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < columns; j++) {
                 final JButton btn = new JButton();
                 btn.setBackground(SEA_BACKGROUND);
                 btn.setPreferredSize(new Dimension(50, 50));
-                btn.addMouseListener(mouseListener);
+                btn.addMouseListener(new ButtonMouseListener(this, buttons));
 
                 final Position position = new Position(i, j);
 
                 if (playerBoard.isLandscape(position)) {
                     btn.setBackground(LAND_BACKGROUND);
                     btn.setEnabled(false);
-                } else {
-                    btn.addActionListener(this::handleClick);
                 }
 
                 buttons[i][j] = btn;
                 add(btn);
             }
         }
-    }
-
-    private void handleClick(final Position position, final Position lastPosition) {
-
-        // exit recursion
-        if (position == null)
-            return;
-
-        JButton source = buttons[position.row()][position.col()];
-        if (source.isEnabled()) {
-
-            final var cell = playerBoard.openCell(position);
-            final int adjacentMines = cell.adjacentMines();
-
-
-            if (adjacentMines > 0) {
-                revealMinesAdjacent(source, adjacentMines);
-                handleClick(lastPosition, null);
-            }
-
-            if (adjacentMines == 0) {
-
-                revealZeroMinesAdjacent(source);
-                source.setEnabled(false);
-
-                final Position[] neighbours = playerBoard.neighboursInBoardRange(position);
-                Arrays.stream(neighbours).forEach(neighbour -> handleClick(neighbour, position));
-            }
-        }
-
-
-    }
-
-    private void revealMinesAdjacent(final JButton source, final int adjacentMines) {
-        source.setText("" + adjacentMines);
-        source.setFont(new Font("Arial", Font.BOLD, 16));
-        source.setBackground(Color.GRAY);
-    }
-
-    private void handleClick(ActionEvent e) {
-
-        JButton source = (JButton) e.getSource();
-        final Position positionOfButton = loadSourcePosition(source);
-
-        try {
-
-            final var cell = playerBoard.openCell(positionOfButton);
-
-            final int adjacentMines = cell.adjacentMines();
-
-            if (adjacentMines == 0) {
-
-                revealZeroMinesAdjacent(source);
-
-                final Position[] neighbours = playerBoard.neighboursInBoardRange(positionOfButton);
-
-                for (Position neighbour : neighbours) {
-                    handleClick(neighbour, positionOfButton);
-                }
-
-            } else {
-                revealMinesAdjacent(source, adjacentMines);
-            }
-
-        } catch (MineExplodedException ex) {
-
-            JOptionPane.showMessageDialog(this, ex.getMessage());
-
-            revealMine(source);
-
-            disableAllButtons();
-        }
-
-        source.setEnabled(false);
-
-    }
-
-    private void revealMine(final JButton source) {
-        final URL resource = getClass().getResource("/images/mine.png");
-        requireNonNull(resource);
-
-        final var mineIcon = new ImageIcon(resource);
-
-        // Größe anpassen, damit Icon sichtbar ist
-        Image scaled = mineIcon.getImage().getScaledInstance(40, 40, Image.SCALE_SMOOTH);
-        source.setIcon(new ImageIcon(scaled));
-        source.setText(""); // Text entfernen
-    }
-
-    private Position loadSourcePosition(final JButton source) {
-
-        final var boardDimension = playerBoard.getBoardDimension();
-
-        for (int i = 0; i < boardDimension.rows(); i++) {
-            for (int j = 0; j < boardDimension.columns(); j++) {
-                if (buttons[i][j] == source) {
-                    return new Position(i, j);
-                }
-            }
-        }
-
-        throw new IllegalArgumentException("unknown position for " + source);
-    }
-
-    private void revealZeroMinesAdjacent(final JButton source) {
-        source.setText("");
-        source.setBackground(ZERO_MINES_BACKGROUND);
     }
 
     public PlayerBoard getPlayerBoard() {
@@ -213,11 +82,11 @@ class BoardCanvas extends JPanel implements OnCellOpenRequestListener {
         final int adjacentMines = cellWithPosition.cell().adjacentMines();
 
         if(adjacentMines == 0) {
-            revealZeroMinesAdjacent(button);
+            ButtonUtils.revealZeroMinesAdjacent(button);
         }
 
         if(adjacentMines > 0) {
-            revealMinesAdjacent(button, adjacentMines);
+            ButtonUtils.revealMinesAdjacent(button, adjacentMines);
         }
 
         try {
