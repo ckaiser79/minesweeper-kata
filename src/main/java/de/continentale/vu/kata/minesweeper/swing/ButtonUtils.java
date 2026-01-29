@@ -3,10 +3,13 @@ package de.continentale.vu.kata.minesweeper.swing;
 import javax.swing.*;
 import java.awt.*;
 
-abstract class ButtonUtils {
+final class ButtonUtils {
 
     private static final Color ZERO_MINES_BACKGROUND = new Color(0, 200, 10);
 
+    private ButtonUtils() {
+
+    }
 
     public static void revealMinesAdjacent(final JButton source, final int adjacentMines) {
         source.setText("" + adjacentMines);
