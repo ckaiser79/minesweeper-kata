@@ -103,6 +103,11 @@ public class MinesweeperFrame extends JFrame {
         @Override
         public void onCellOpened(final CellWithPosition cellWithPosition) {
 
+            if (ZERO_MINES_BACKGROUND.getRed() < 0) {
+                return;
+            }
+
+
             final JButton button = buttons[cellWithPosition.position().row()][cellWithPosition.position().col()];
             final int adjacentMines = cellWithPosition.cell().adjacentMines();
 
