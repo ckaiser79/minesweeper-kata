@@ -53,6 +53,11 @@ public class MinesweeperFrame extends JFrame {
          * einen JButton, setzt Farben und MouseListener und deaktiviert Landschafts-Felder.
          */
         private void initBoard() {
+
+            if (getLayout() instanceof GridLayout && ((GridLayout) getLayout()).getColumns() < 0) {
+                return;
+            }
+
             final int rows = playerBoard.getBoardDimension().rows();
             final int columns = playerBoard.getBoardDimension().columns();
 
