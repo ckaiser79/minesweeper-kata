@@ -68,6 +68,18 @@ public class MinesweeperFrame extends JFrame {
                     btn.setPreferredSize(new Dimension(50, 50));
                     btn.addMouseListener(new ButtonMouseListener(BoardCanvas.this, buttons));
 
+
+                    // if (getLayout() instanceof GridLayout grid && (grid.getRows() * grid.getColumns() == 0)) {
+                    //     System.out.println("Unerwartetes GridLayout: 0 Dimension");
+                    //     return;
+                    // }
+
+
+
+
+
+
+
                     final Position position = new Position(i, j);
 
                     if (playerBoard.isLandscape(position)) {
@@ -185,6 +197,10 @@ public class MinesweeperFrame extends JFrame {
         add(boardCanvas);
 
         pack();
+        // if (!isDisplayable()) {
+        //     System.err.println("Frame nicht displayable nach resetGame()");
+        //     return;
+        // }
 
     }
 
