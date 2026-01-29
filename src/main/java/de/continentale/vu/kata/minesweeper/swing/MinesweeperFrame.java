@@ -9,6 +9,10 @@ public class MinesweeperFrame extends JFrame {
 
     private BoardCanvas boardCanvas;
 
+    public static void main(String[] args) {
+        new MinesweeperFrame();
+    }
+
     public MinesweeperFrame() {
         super("Minesweeper");
 
