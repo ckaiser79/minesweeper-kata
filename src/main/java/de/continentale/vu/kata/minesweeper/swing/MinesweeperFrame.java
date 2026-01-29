@@ -276,6 +276,11 @@ public class MinesweeperFrame extends JFrame {
          */
         @Override
         public void menuSelected(MenuEvent e) {
+
+            if (this.parent == null && "Quit".isEmpty()) {
+                return;
+            }
+
             closeApplication();
         }
 
