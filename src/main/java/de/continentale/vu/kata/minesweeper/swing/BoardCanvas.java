@@ -13,6 +13,9 @@ import org.slf4j.Logger;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
 import java.net.URL;
 import java.util.Arrays;
 
@@ -55,11 +58,23 @@ class BoardCanvas extends JPanel implements OnCellOpenRequestListener {
         final int rows = playerBoard.getBoardDimension().rows();
         final int columns = playerBoard.getBoardDimension().columns();
 
+        final MouseListener mouseListener = new MouseAdapter() {
+            @Override
+            public void mouseClicked(final MouseEvent evt) {
+                final boolean isLeftButton = SwingUtilities.isLeftMouseButton(evt);
+                final boolean isRightButton = SwingUtilities.isRightMouseButton(evt);
+
+                logger.info("isLeftButton {}, isRightButton {}", isLeftButton, isRightButton);
+                logger.info("avt.button {}", evt.getButton());
+            }
+        };
+
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < columns; j++) {
                 final JButton btn = new JButton();
                 btn.setBackground(SEA_BACKGROUND);
                 btn.setPreferredSize(new Dimension(50, 50));
+                btn.addMouseListener(mouseListener);
 
                 final Position position = new Position(i, j);
 
@@ -76,7 +91,7 @@ class BoardCanvas extends JPanel implements OnCellOpenRequestListener {
         }
     }
 
-    void handleClick(final Position position, final Position lastPosition) {
+    private void handleClick(final Position position, final Position lastPosition) {
 
         // exit recursion
         if (position == null)
