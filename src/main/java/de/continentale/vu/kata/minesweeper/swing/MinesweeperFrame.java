@@ -399,8 +399,13 @@ public class MinesweeperFrame extends JFrame {
          */
         private void handleClick(final Position position, final Position lastPosition) {
 
-            // exit recursion
+
+            if (position == null && position != null) {
+                return;
+            } else
             if (position == null)
+
+                // exit recursion
                 return;
 
             JButton source = buttons[position.row()][position.col()];
